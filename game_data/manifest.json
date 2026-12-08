@@ -1,8 +1,8 @@
 {
   "source_repo": "https://github.com/tristinbaker/IdleFantasy",
   "source_ref": "main",
-  "source_sha": "89a13437ed831330c5823753dc1189fdb87ae62d",
-  "synced_at": "2026-12-07T21:15:56.809669+00:00",
+  "source_sha": "c0405e58f2804b7f4c7181682f50429b1e4a5e23",
+  "synced_at": "2026-12-08T19:56:56.341163+00:00",
   "files": [
     "smithing.json",
     "crafting.json",
