@@ -17,7 +17,8 @@
     "events": "Events",
     "history": "Verlauf",
     "data": "Daten",
-    "backup": "Backup"
+    "backup": "Backup",
+    "achievements": "Erfolge"
   },
   "settings": {
     "language": "Sprache",
@@ -87,7 +88,8 @@
     "invalid_farming_patch": "Farming-Patch #{index} wurde übersprungen.",
     "missing_character_name": "Kein Charaktername im Save gefunden.",
     "invalid_quest_ids": "Quest-IDs ({label}) sind keine Liste.",
-    "invalid_quest_progress": "Quest-Fortschritt ({label}) ist kein Objekt."
+    "invalid_quest_progress": "Quest-Fortschritt ({label}) ist kein Objekt.",
+    "unknown_flag": "Unbekanntes Spiel-Flag: „{field}“ (Spiel-Update? wird noch nicht angezeigt)."
   },
   "meta": {
     "export": "Export",
@@ -267,7 +269,8 @@
   },
   "equipment": {
     "title": "Ausrüstung",
-    "loadout": "{style}-Loadout"
+    "loadout": "{style}-Loadout",
+    "preset": "Ausrüstungs-Preset: {name}"
   },
   "quests": {
     "story": "Story",
@@ -633,5 +636,97 @@
     "completedItem": "{group}{name}: {current} / {target}",
     "completedItemGroup": "{name}: ",
     "groupCompleted": "Gruppe erledigt: {name}"
+  },
+  "enchanting": {
+    "title": "Verzauberungen",
+    "count": "{items} Gegenstände · {lines} Verzauberungen",
+    "item": "Gegenstand",
+    "enchants": "Verzauberungen",
+    "equipped": "angelegt",
+    "pending": "Offener Wurf auf {item}"
+  },
+  "achievements": {
+    "title": "Erfolge",
+    "summary": "{earned} von {total} Erfolgen erreicht · versteckt: {hidden} von {hiddenTotal}",
+    "hiddenGroup": "Versteckt",
+    "otherGroup": "Sonstige",
+    "hiddenDesc": "Bis zum Freischalten verborgen",
+    "empty": "Keine Erfolgsdaten in diesem Spielstand.",
+    "lifetimeStats": "Lebenszeit-Statistiken",
+    "filter": {
+      "all": "Alle",
+      "earned": "Erreicht",
+      "open": "Offen"
+    },
+    "groups": {
+      "Levelling": "Stufen",
+      "Combat": "Kampf",
+      "Quests": "Quests",
+      "Collection": "Sammlung",
+      "Prestige": "Prestige",
+      "Town": "Stadt",
+      "Arena": "Arena",
+      "Sieges": "Belagerungen",
+      "Tower": "Turm",
+      "Enchanting": "Verzaubern"
+    }
+  },
+  "raids": {
+    "title": "Raids",
+    "bossKills": "Raid-Boss-Kills",
+    "combatLevel": "Kampf {level}",
+    "mercenaries": "Söldner unter Vertrag",
+    "noMercenaries": "Keine Söldner angeheuert"
+  },
+  "siege": {
+    "title": "Belagerung",
+    "off": "aus",
+    "threat": "Bedrohung {n}",
+    "warlord": "Kriegsherr",
+    "paused": "pausiert",
+    "arrives": "trifft ein {time}",
+    "noWarband": "Keine Kriegsschar gesichtet.",
+    "currentThreat": "Bedrohungsstufe",
+    "best": "beste",
+    "record": "Gehalten / durchbrochen",
+    "warlordsSlain": "Besiegte Kriegsherren",
+    "steadyHolds": "Souveräne Verteidigungen",
+    "guardPet": "Wachhaustier",
+    "guardian": "Wächter verdient",
+    "supplies": "Vorräte",
+    "history": "Letzte Belagerungen",
+    "when": "Wann",
+    "faction": "Fraktion",
+    "threatCol": "Bedrohung",
+    "result": "Ergebnis",
+    "held": "gehalten",
+    "breached": "durchbrochen",
+    "slot": {
+      "arrows": "Pfeile",
+      "runes": "Runen",
+      "logs": "Kessel-Holz",
+      "food": "Essen",
+      "spikes": "Stacheln",
+      "repair": "Reparaturen"
+    }
+  },
+  "pets": {
+    "level": "Lv {n}",
+    "arena": "Haustier-Arena",
+    "arenaWins": "Arena-Siege",
+    "ultimateWins": "{n} Ultimate",
+    "team": "Team",
+    "badges": "Abzeichen",
+    "run": "Aktueller Lauf",
+    "runLeft": "noch {n} Kämpfe"
+  },
+  "story": {
+    "title": "Geschichte",
+    "chapter": "Kapitel",
+    "island": "Insel",
+    "unreadCount": "Ungelesene Briefe",
+    "delivered": "Zugestellt",
+    "read": "gelesen",
+    "unread": "ungelesen"
   }
 }

@@ -1,4 +1,4 @@
-const CACHE = "if-viewer-static-v7";
+const CACHE = "if-viewer-static-v8";
 const ASSETS = [
   "/static/style.css",
   "/static/favicon.svg",

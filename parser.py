@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import endgame_data
 from categories import categorize_item
 from heirloom_data import heirloom_skill, is_heirloom_item
 from house_data import house_ground_name, house_item_meta, house_item_name, house_max_rooms
@@ -106,6 +107,13 @@ def xp_for_level(level: int) -> int:
     for lv in range(1, level):
         total += int(lv + 300 * (2 ** (lv / 7.0)))
     return total // 4
+
+
+def level_for_xp(xp: int, max_level: int = 99) -> int:
+    level = 1
+    while level < max_level and xp >= xp_for_level(level + 1):
+        level += 1
+    return level
 
 
 def xp_to_next_level(level: int, xp: int) -> dict[str, int | float]:
@@ -370,9 +378,13 @@ def _normalize_hired_mercenaries(raw: Any, issues: list[Issue]) -> list[dict[str
         merc_id = str(entry.get("merc_id") or "")
         if not merc_id:
             continue
+        meta = endgame_data.mercenary(merc_id)
         result.append({
             "id": merc_id,
-            "name": format_key(merc_id),
+            "name": meta.get("name") or format_key(merc_id),
+            "emoji": meta.get("emoji") or "",
+            "tier": meta.get("tier"),
+            "combat_style": meta.get("combat_style"),
             "expires_at": _safe_int(entry.get("expires_at"), f"flags.hired_mercenaries[{idx}].expires_at", issues),
         })
     return result
@@ -463,12 +475,18 @@ def _normalize_farming_meta(flags: dict[str, Any], issues: list[Issue]) -> dict[
     fert_key = flags.get("last_fertilizer_key")
     fert_name = format_item_name(str(fert_key)) if fert_key else None
     magic_bean = bool(flags.get("magic_bean_planted"))
+    hoed_plots = _safe_int(flags.get("hoed_plots"), "flags.hoed_plots", issues)
+    hoeing_ends_at = _safe_int(flags.get("plot_hoeing_ends_at"), "flags.plot_hoeing_ends_at", issues)
+    hoeing_started_at = _safe_int(flags.get("plot_hoeing_started_at"), "flags.plot_hoeing_started_at", issues)
     return {
+        "hoed_plots": hoed_plots,
+        "plot_hoeing_started_at": hoeing_started_at,
+        "plot_hoeing_ends_at": hoeing_ends_at,
         "magic_bean_planted": magic_bean,
         "last_fertilizer_key": str(fert_key) if fert_key else None,
         "last_fertilizer_name": fert_name,
         "last_crops_by_patch": last_crops,
-        "has_data": magic_bean or bool(fert_key) or bool(last_crops),
+        "has_data": magic_bean or bool(fert_key) or bool(last_crops) or hoed_plots > 0 or hoeing_ends_at > 0,
     }
 
 
@@ -610,7 +628,14 @@ def _normalize_quest_resets(flags: dict[str, Any], issues: list[Issue]) -> dict[
     guild_next = _safe_int(
         flags.get("guild_daily_next_reset_at"), "flags.guild_daily_next_reset_at", issues,
     )
+    generated = {
+        key: _safe_int(flags.get(key), f"flags.{key}", issues)
+        for key in ("daily_quest_generated_at", "weekly_quest_generated_at", "guild_daily_generated_at")
+    }
     return {
+        "daily_generated_at": generated["daily_quest_generated_at"],
+        "weekly_generated_at": generated["weekly_quest_generated_at"],
+        "guild_daily_generated_at": generated["guild_daily_generated_at"],
         "daily_reset_hour": daily_hour,
         "daily_next_reset_at": daily_next,
         "weekly_next_reset_at": weekly_next,
@@ -932,6 +957,357 @@ def _normalize_seasonal(flags: dict[str, Any], issues: list[Issue]) -> dict[str,
     }
 
 
+def _as_str_list(value: Any, field: str, issues: list[Issue]) -> list[str]:
+    """Kotlin Set/List fields arrive as JSON arrays; tolerate missing values."""
+    if value is None:
+        return []
+    if isinstance(value, (list, tuple, set)):
+        return [str(v) for v in value]
+    issues.append(issue(
+        "warning", "coerced_empty_list",
+        f'Field "{field}" is not a list – skipped.',
+        field=field,
+        params={"field": field},
+    ))
+    return []
+
+
+def _enchant_quality_key(quality: float) -> str:
+    if quality >= 0.95:
+        return "perfect"
+    if quality >= 0.70:
+        return "strong"
+    if quality >= 0.35:
+        return "steady"
+    return "faint"
+
+
+def _normalize_enchant_line(raw: Any, field: str, issues: list[Issue]) -> dict[str, Any] | None:
+    if not isinstance(raw, dict):
+        return None
+    try:
+        quality = float(raw.get("quality") or 0)
+    except (TypeError, ValueError):
+        quality = 0.0
+    effect = str(raw.get("effect") or "")
+    tier = str(raw.get("tier") or "")
+    return {
+        "effect": effect,
+        "effect_labels": endgame_data.enchant_effect_labels().get(effect, {}),
+        "tier": tier,
+        "tier_labels": endgame_data.enchant_tier_labels().get(tier, {}),
+        "value": _safe_int(raw.get("value"), f"{field}.value", issues),
+        "quality": round(quality, 3),
+        "quality_key": _enchant_quality_key(quality),
+        "quality_labels": (endgame_data.endgame_data().get("enchant_qualities") or {}).get(
+            _enchant_quality_key(quality), {},
+        ),
+    }
+
+
+def _normalize_enchanting(
+    flags: dict[str, Any], equipped_values: set[str], issues: list[Issue],
+) -> dict[str, Any]:
+    items = []
+    raw = _ensure_dict(flags.get("enchantments"), "flags.enchantments", issues)
+    for item_key, lines_raw in sorted(raw.items(), key=lambda kv: str(kv[0])):
+        lines = [
+            line for line in (
+                _normalize_enchant_line(entry, f"flags.enchantments.{item_key}[{idx}]", issues)
+                for idx, entry in enumerate(
+                    _ensure_list(lines_raw, f"flags.enchantments.{item_key}", issues)
+                )
+            ) if line
+        ]
+        if not lines:
+            continue
+        items.append({
+            "key": str(item_key),
+            "name": format_item_name(str(item_key)),
+            "equipped": str(item_key) in equipped_values,
+            "lines": lines,
+        })
+    pending = None
+    pending_raw = flags.get("pending_enchant")
+    if isinstance(pending_raw, dict):
+        line = _normalize_enchant_line(pending_raw.get("line"), "flags.pending_enchant.line", issues)
+        item_key = str(pending_raw.get("item") or "")
+        if line and item_key:
+            pending = {
+                "key": item_key,
+                "name": format_item_name(item_key),
+                "slot": _safe_int(pending_raw.get("slot"), "flags.pending_enchant.slot", issues),
+                "line": line,
+            }
+    return {
+        "items": items,
+        "pending": pending,
+        "line_count": sum(len(i["lines"]) for i in items),
+        "has_data": bool(items or pending),
+    }
+
+
+def _normalize_gear_presets(raw: Any, issues: list[Issue]) -> list[dict[str, Any]]:
+    presets = []
+    for idx, entry in enumerate(_ensure_list(raw, "flags.gear_presets", issues)):
+        if not isinstance(entry, dict):
+            continue
+        equipped = _ensure_dict(entry.get("equipped"), f"flags.gear_presets[{idx}].equipped", issues)
+        spell = entry.get("spell")
+        arrow = entry.get("arrow")
+        presets.append({
+            "name": str(entry.get("name") or f"#{idx + 1}"),
+            "weapon_slot": entry.get("weapon_slot"),
+            "arrow": arrow,
+            "arrow_name": format_item_name(str(arrow)) if arrow else None,
+            "spell": spell,
+            "spell_name": format_key(str(spell)) if spell else None,
+            "items": [
+                {
+                    "slot": str(slot),
+                    "slot_name": format_key(str(slot)),
+                    "key": item_key,
+                    "name": format_item_name(str(item_key)) if item_key else None,
+                }
+                for slot, item_key in equipped.items()
+            ],
+        })
+    return presets
+
+
+def _normalize_achievements(flags: dict[str, Any], issues: list[Issue]) -> dict[str, Any]:
+    earned_raw = _ensure_dict(flags.get("hidden_achievements"), "flags.hidden_achievements", issues)
+    earned = {
+        str(k): _safe_int(v, f"flags.hidden_achievements.{k}", issues)
+        for k, v in earned_raw.items()
+    }
+    catalog = endgame_data.achievements()
+    known_ids = {a["id"] for a in catalog}
+    entries = []
+    for ach in catalog:
+        ach_id = ach["id"]
+        entries.append({
+            "id": ach_id,
+            "group": ach.get("group") or "",
+            "emoji": ach.get("emoji") or "",
+            "hidden": bool(ach.get("hidden")),
+            "names": ach.get("name") or {},
+            "descs": ach.get("desc") or {},
+            "earned": ach_id in earned,
+            "earned_at": earned.get(ach_id) or 0,
+        })
+    for ach_id in sorted(set(earned) - known_ids):
+        entries.append({
+            "id": ach_id,
+            "group": "",
+            "emoji": "🏆",
+            "hidden": False,
+            "names": {"en": format_key(ach_id)},
+            "descs": {},
+            "earned": True,
+            "earned_at": earned[ach_id],
+        })
+    regular = [e for e in entries if not e["hidden"]]
+    hidden = [e for e in entries if e["hidden"]]
+    stats_raw = _ensure_dict(flags.get("lifetime_stats"), "flags.lifetime_stats", issues)
+    lifetime_stats = [
+        {
+            "key": str(k),
+            "name": format_key(str(k)),
+            "value": _safe_int(v, f"flags.lifetime_stats.{k}", issues),
+        }
+        for k, v in sorted(stats_raw.items(), key=lambda kv: str(kv[0]))
+    ]
+    return {
+        "entries": entries,
+        "earned_count": sum(1 for e in regular if e["earned"]),
+        "total_count": len(regular),
+        "hidden_earned_count": sum(1 for e in hidden if e["earned"]),
+        "hidden_total_count": len(hidden),
+        "lifetime_stats": lifetime_stats,
+        "has_data": bool(earned or lifetime_stats),
+    }
+
+
+def _normalize_raids(
+    flags: dict[str, Any],
+    enemy_kills: dict[str, Any],
+    mercenaries: list[dict[str, Any]],
+    issues: list[Issue],
+) -> dict[str, Any]:
+    bosses = []
+    for key, meta in sorted(
+        endgame_data.raid_bosses().items(),
+        key=lambda kv: (kv[1].get("combat_level_required") or 0, kv[0]),
+    ):
+        bosses.append({
+            "key": key,
+            "name": meta.get("name") or format_key(key),
+            "emoji": meta.get("emoji") or "",
+            "combat_level_required": meta.get("combat_level_required"),
+            "kills": _safe_int(enemy_kills.get(key), f"flags.enemy_kills.{key}", issues),
+        })
+    return {
+        "bosses": bosses,
+        "mercenaries": mercenaries,
+        "total_kills": sum(b["kills"] for b in bosses),
+        "has_data": bool(mercenaries) or any(b["kills"] for b in bosses),
+    }
+
+
+def _normalize_siege(flags: dict[str, Any], issues: list[Issue]) -> dict[str, Any]:
+    def faction_info(faction_id: str) -> dict[str, Any]:
+        meta = endgame_data.siege_faction(faction_id)
+        return {
+            "faction": faction_id,
+            "faction_names": meta.get("name") or {"en": format_key(faction_id)},
+            "faction_emoji": meta.get("emoji") or "",
+        }
+
+    warband = None
+    wb = flags.get("siege_warband")
+    if isinstance(wb, dict) and wb.get("faction"):
+        warband = {
+            **faction_info(str(wb.get("faction"))),
+            "threat": _safe_int(wb.get("threat"), "flags.siege_warband.threat", issues),
+            "warlord": bool(wb.get("warlord")),
+            "sighted_at": _safe_int(wb.get("sighted_at"), "flags.siege_warband.sighted_at", issues),
+            "arrives_at": _safe_int(wb.get("arrives_at"), "flags.siege_warband.arrives_at", issues),
+            "paused": wb.get("paused_at") is not None,
+        }
+    history = []
+    for idx, rec in enumerate(_ensure_list(flags.get("siege_history"), "flags.siege_history", issues)):
+        if not isinstance(rec, dict):
+            continue
+        history.append({
+            **faction_info(str(rec.get("faction") or "")),
+            "at": _safe_int(rec.get("at"), f"flags.siege_history[{idx}].at", issues),
+            "threat": _safe_int(rec.get("threat"), f"flags.siege_history[{idx}].threat", issues),
+            "held": bool(rec.get("held")),
+            "kills": _safe_int(rec.get("kills"), f"flags.siege_history[{idx}].kills", issues),
+            "warlord": bool(rec.get("warlord")),
+        })
+    history.sort(key=lambda r: r["at"], reverse=True)
+    loadout_raw = _ensure_dict(flags.get("siege_loadout"), "flags.siege_loadout", issues)
+    loadout = [
+        {
+            "slot": slot,
+            "slot_name": format_key(slot),
+            "value": loadout_raw.get(slot, "best"),
+            "name": (
+                None if loadout_raw.get(slot, "best") in (None, "best")
+                else format_item_name(str(loadout_raw.get(slot)))
+            ),
+        }
+        for slot in ("arrows", "runes", "logs", "food", "spikes", "repair")
+    ]
+    guard_pet = flags.get("siege_guard_pet")
+    wins = _safe_int(flags.get("siege_wins"), "flags.siege_wins", issues)
+    losses = _safe_int(flags.get("siege_losses"), "flags.siege_losses", issues)
+    best = _safe_int(flags.get("siege_best_threat"), "flags.siege_best_threat", issues)
+    return {
+        "enabled": not bool(flags.get("sieges_off")),
+        "threat": _safe_int(flags.get("siege_threat"), "flags.siege_threat", issues, default=1),
+        "best_threat": best,
+        "wins": wins,
+        "losses": losses,
+        "warlords_slain": _safe_int(flags.get("siege_warlords_slain"), "flags.siege_warlords_slain", issues),
+        "steady_holds": _safe_int(flags.get("siege_steady_holds"), "flags.siege_steady_holds", issues),
+        "guardian_earned": bool(flags.get("siege_guardian_earned")),
+        "guard_pet": guard_pet,
+        "guard_pet_name": (endgame_data.pet(str(guard_pet)).get("name") or format_key(str(guard_pet))) if guard_pet else None,
+        "last_sighted_day": _safe_int(flags.get("siege_last_sighted_day"), "flags.siege_last_sighted_day", issues),
+        "last_collected_at": _safe_int(flags.get("siege_last_collected_at"), "flags.siege_last_collected_at", issues),
+        "warband": warband,
+        "loadout": loadout,
+        "history": history,
+        "has_data": bool(warband or history or wins or losses or best),
+    }
+
+
+def _normalize_pets(pets_raw: list[Any]) -> list[dict[str, Any]]:
+    result = []
+    for entry in pets_raw:
+        if not isinstance(entry, dict) or not entry.get("id"):
+            continue
+        pet_id = str(entry["id"])
+        meta = endgame_data.pet(pet_id)
+        try:
+            xp = int(entry.get("xp") or 0)
+        except (TypeError, ValueError):
+            xp = 0
+        result.append({
+            **entry,
+            "id": pet_id,
+            "name": meta.get("name") or format_key(pet_id),
+            "emoji": meta.get("emoji") or "",
+            "rarity": meta.get("rarity"),
+            "boost_percent": entry.get("boost_percent") or 0,
+            "xp": xp,
+            "level": level_for_xp(xp),
+            "ascension": entry.get("ascension") or 0,
+        })
+    return result
+
+
+def _normalize_pet_arena(flags: dict[str, Any], issues: list[Issue]) -> dict[str, Any]:
+    def pet_names(ids: list[str]) -> list[dict[str, str]]:
+        return [
+            {"id": pid, "name": endgame_data.pet(pid).get("name") or format_key(pid)}
+            for pid in ids
+        ]
+
+    banked_raw = flags.get("pet_arena_banked")
+    banked = None
+    if isinstance(banked_raw, dict):
+        banked = {
+            "fights": _safe_int(banked_raw.get("fights"), "flags.pet_arena_banked.fights", issues),
+            "wins": _safe_int(banked_raw.get("wins"), "flags.pet_arena_banked.wins", issues),
+            "wiped": bool(banked_raw.get("wiped")),
+        }
+    starter = flags.get("pet_arena_starter")
+    team = _as_str_list(flags.get("pet_team"), "flags.pet_team", issues)
+    badges = _as_str_list(flags.get("pet_badges"), "flags.pet_badges", issues)
+    wins = _safe_int(flags.get("pet_arena_wins"), "flags.pet_arena_wins", issues)
+    run_key = flags.get("pet_arena_run_key")
+    return {
+        "starter": starter,
+        "team": pet_names(team),
+        "challenge_team": pet_names(
+            _as_str_list(flags.get("pet_challenge_team"), "flags.pet_challenge_team", issues),
+        ),
+        "badges": [{"key": b, "name": format_key(b)} for b in sorted(badges)],
+        "wins": wins,
+        "ultimate_wins": _safe_int(flags.get("pet_ultimate_wins"), "flags.pet_ultimate_wins", issues),
+        "run_key": run_key,
+        "run_name": format_key(str(run_key)) if run_key else None,
+        "run_left": _safe_int(flags.get("pet_arena_run_left"), "flags.pet_arena_run_left", issues),
+        "banked": banked,
+        "has_data": bool(starter or team or badges or wins or banked),
+    }
+
+
+def _normalize_story(flags: dict[str, Any], issues: list[Issue]) -> dict[str, Any]:
+    delivered = _as_str_list(flags.get("story_delivered"), "flags.story_delivered", issues)
+    read = set(_as_str_list(flags.get("story_read"), "flags.story_read", issues))
+    counters = {
+        str(k): _safe_int(v, f"flags.story_counters.{k}", issues)
+        for k, v in _ensure_dict(flags.get("story_counters"), "flags.story_counters", issues).items()
+    }
+    started = bool(flags.get("story_started"))
+    chapter = _safe_int(flags.get("story_chapter"), "flags.story_chapter", issues)
+    island = str(flags.get("island_name") or "").strip() or None
+    return {
+        "started": started,
+        "chapter": chapter,
+        "island_name": island,
+        "delivered": [{"key": k, "name": format_key(k), "read": k in read} for k in delivered],
+        "unread_count": sum(1 for k in delivered if k not in read),
+        "counters": [{"key": k, "name": format_key(k), "value": v} for k, v in sorted(counters.items())],
+        "has_data": started or chapter > 0 or bool(delivered) or bool(island),
+    }
+
+
 KNOWN_EXPORT_KEYS = frozenset({
     "skillLevels", "skillXp", "inventory", "equipped", "flags",
     "pets", "coins", "questProgress", "farmingPatches", "sessions",
@@ -1104,7 +1480,7 @@ def normalize_save(
     pets_raw = raw.get("pets")
     pets: list[Any] = []
     if isinstance(pets_raw, list):
-        pets = pets_raw
+        pets = _normalize_pets(pets_raw)
     elif pets_raw is not None:
         issues.append(issue("warning", "invalid_pets", 'Field "pets" is not a list.', field="pets"))
 
@@ -1173,6 +1549,8 @@ def normalize_save(
         "xp_bonus_pct": _safe_int(flags.get("tower_xp_bonus_pct"), "flags.tower_xp_bonus_pct", issues),
         "hp_bonus": _safe_int(flags.get("tower_hp_bonus"), "flags.tower_hp_bonus", issues),
         "coin_bonus_pct": _safe_int(flags.get("tower_coin_bonus_pct"), "flags.tower_coin_bonus_pct", issues),
+        "attack_bonus": _safe_int(flags.get("tower_attack_bonus"), "flags.tower_attack_bonus", issues),
+        "defense_bonus": _safe_int(flags.get("tower_defense_bonus"), "flags.tower_defense_bonus", issues),
     }
     touch_day = _safe_int(flags.get("monument_touch_day"), "flags.monument_touch_day", issues)
     monument = {
@@ -1192,6 +1570,14 @@ def normalize_save(
     session_queue = _normalize_session_queue(flags.get("session_queue"), issues)
     hired_mercenaries = _normalize_hired_mercenaries(flags.get("hired_mercenaries"), issues)
     heirlooms = _normalize_heirlooms(flags, inventory, equipped_values, issues)
+    enchanting = _normalize_enchanting(flags, equipped_values, issues)
+    gear_presets = _normalize_gear_presets(flags.get("gear_presets"), issues)
+    achievements = _normalize_achievements(flags, issues)
+    raids = _normalize_raids(flags, enemy_kills, hired_mercenaries, issues)
+    siege = _normalize_siege(flags, issues)
+    pet_arena = _normalize_pet_arena(flags, issues)
+    story = _normalize_story(flags, issues)
+    seen_item_count = len(_as_str_list(flags.get("seen_item_keys"), "flags.seen_item_keys", issues))
     bulk_sell_receipts = _normalize_bulk_sell_receipts(flags.get("bulk_sell_receipts"), issues)
     recent_sessions = _ensure_list(flags.get("recent_sessions"), "flags.recent_sessions", issues)
     town_buildings = _ensure_dict(flags.get("town_building_tiers"), "flags.town_building_tiers", issues)
@@ -1360,6 +1746,12 @@ def normalize_save(
                 flags.get("character_created_at"), "flags.character_created_at", issues,
             ),
             "shop_keep_one_of_each": bool(flags.get("shop_keep_one_of_each")),
+            "island_name": story["island_name"],
+            "race_last_changed_at": _safe_int(
+                flags.get("race_last_changed_at"), "flags.race_last_changed_at", issues,
+            ),
+            "ironman_race_locked": bool(flags.get("ironman_race_locked")),
+            "seen_item_count": seen_item_count,
         },
         "skills": skills,
         "inventory": inventory_items,
@@ -1383,6 +1775,14 @@ def normalize_save(
             "slayer_points": slayer_points,
             "foretold_tasks": foretold_tasks,
             "loadout": combat_loadout,
+            "pending_slayer_dungeon": (
+                {
+                    "key": str(flags.get("pending_slayer_dungeon_key")),
+                    "name": flags.get("pending_slayer_dungeon_name")
+                    or format_key(str(flags.get("pending_slayer_dungeon_key"))),
+                }
+                if flags.get("pending_slayer_dungeon_key") else None
+            ),
         },
         "guild_reputation": guild_reputation,
         "pets": pets,
@@ -1424,9 +1824,22 @@ def normalize_save(
             "boss_token_day_label": seasonal.get("boss_token_day_label"),
             "market_purchases": seasonal.get("market_purchases", []),
             "reward_tiers_claimed": seasonal.get("reward_tiers_claimed", {}),
+            "bounty_next_reset_at": _safe_int(
+                flags.get("seasonal_bounty_next_reset_at"), "flags.seasonal_bounty_next_reset_at", issues,
+            ),
+            "bounty_daily_stamp": _safe_int(
+                flags.get("seasonal_bounty_daily_stamp"), "flags.seasonal_bounty_daily_stamp", issues,
+            ),
         },
         "mercenaries": hired_mercenaries,
         "heirlooms": heirlooms,
+        "enchanting": enchanting,
+        "gear_presets": gear_presets,
+        "achievements": achievements,
+        "raids": raids,
+        "siege": siege,
+        "pet_arena": pet_arena,
+        "story": story,
         "bulk_sell_receipts": bulk_sell_receipts,
         "game_backup": game_backup,
         "preferences": ui_preferences,

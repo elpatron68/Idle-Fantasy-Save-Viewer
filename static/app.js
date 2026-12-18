@@ -521,6 +521,7 @@ function renderAll() {
   renderHouse(d);
   renderQuests(d);
   renderCombat(d);
+  renderAchievements(d);
   renderEvents(d);
 }
 
@@ -581,9 +582,11 @@ function renderOverview(d) {
        ${foretold ? `<h4>${esc(t("overview.foretold"))}</h4><ul class="list-compact">${foretold}</ul>` : ""}`
     : `<p class='empty-state'>${esc(t("overview.noSlayerTask"))}</p>`;
 
-  const pets = (d.pets || []).map((p) =>
-    `<li><span>${esc((p.id || "").replace(/_/g, " "))}</span><span>+${p.boost_percent}%</span></li>`
-  ).join("");
+  const pets = (d.pets || []).map((p) => {
+    const name = p.name || (p.id || "").replace(/_/g, " ");
+    const level = p.level ? ` · ${t("pets.level", { n: p.level })}` : "";
+    return `<li><span>${esc(p.emoji || "")} ${esc(name)}</span><span>+${p.boost_percent}%${esc(level)}</span></li>`;
+  }).join("");
 
   const farmingMeta = d.farming_meta || {};
   const farmingExtra = [
@@ -667,6 +670,7 @@ function renderOverview(d) {
       <div class="card">
         <h3>${esc(t("overview.pets"))}</h3>
         <ul class="list-compact">${pets || `<li><span>${esc(t("empty.none"))}</span></li>`}</ul>
+        ${renderPetArenaHtml(d.pet_arena)}
       </div>
       <div class="card">
         <h3>${esc(t("overview.farming"))}</h3>
@@ -2433,6 +2437,204 @@ function showGoalsCompletedBanner(result) {
   });
 }
 
+/** Pick the current locale's text from a {en, de} map synced from the game. */
+function loc(labels, fallback = "") {
+  if (!labels || typeof labels !== "object") return fallback;
+  return labels[I18n.getLocale()] || labels.en || fallback;
+}
+
+function enchantLineHtml(line) {
+  const effect = loc(line.effect_labels, humanizeKey(line.effect)).replace("{value}", fmt(line.value));
+  const tier = loc(line.tier_labels, humanizeKey(line.tier));
+  const quality = loc(line.quality_labels, humanizeKey(line.quality_key));
+  return `<span class="enchant-line enchant-q-${esc(line.quality_key)}">${esc(effect)}</span>
+    <span class="enchant-meta">${esc(tier)} · ${esc(quality)} (${Math.round((line.quality || 0) * 100)}%)</span>`;
+}
+
+function renderEnchantingCard(enchanting) {
+  if (!enchanting?.has_data) return "";
+  const rows = (enchanting.items || []).map((item) => `
+    <tr>
+      <td>${esc(item.name)}${item.equipped ? ` <span class="badge">${esc(t("enchanting.equipped"))}</span>` : ""}</td>
+      <td>${item.lines.map((line) => `<div>${enchantLineHtml(line)}</div>`).join("")}</td>
+    </tr>`).join("");
+  const pending = enchanting.pending
+    ? `<p class="enchant-pending">${esc(t("enchanting.pending", { item: enchanting.pending.name }))}: ${enchantLineHtml(enchanting.pending.line)}</p>`
+    : "";
+  return `
+    <div class="card">
+      <h3>${esc(t("enchanting.title"))} <span class="muted">(${esc(t("enchanting.count", { items: (enchanting.items || []).length, lines: enchanting.line_count }))})</span></h3>
+      ${pending}
+      <div class="table-wrap"><table>
+        <thead><tr><th>${esc(t("enchanting.item"))}</th><th>${esc(t("enchanting.enchants"))}</th></tr></thead>
+        <tbody>${rows || `<tr><td colspan="2">${esc(t("empty.none"))}</td></tr>`}</tbody>
+      </table></div>
+    </div>`;
+}
+
+function renderGearPresetsCard(presets) {
+  if (!presets?.length) return "";
+  return presets.map((preset) => {
+    const extras = [preset.spell_name, preset.arrow_name].filter(Boolean).map(esc).join(" · ");
+    return `
+    <div class="card">
+      <h3>${esc(t("equipment.preset", { name: preset.name }))}${extras ? ` <span class="muted">${extras}</span>` : ""}</h3>
+      <div class="equip-grid">
+        ${(preset.items || []).map((eq) => `
+          <div class="equip-slot ${eq.key ? "" : "empty"}">
+            <div class="slot-name">${esc(eq.slot_name)}</div>
+            <div class="item-name">${eq.name ? esc(eq.name) : "—"}</div>
+          </div>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderAchievements(d) {
+  const panel = document.getElementById("tab-achievements");
+  const ach = d.achievements || {};
+  const entries = ach.entries || [];
+  const filter = state.achievementFilter || "all";
+  const visible = entries.filter((e) =>
+    filter === "earned" ? e.earned : filter === "open" ? !e.earned : true);
+  const groups = new Map();
+  visible.forEach((e) => {
+    const groupKey = `achievements.groups.${e.group}`;
+    const groupLabel = e.group && t(groupKey) !== groupKey ? t(groupKey) : e.group;
+    const key = e.hidden ? t("achievements.hiddenGroup") : (groupLabel || t("achievements.otherGroup"));
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(e);
+  });
+  const groupHtml = [...groups.entries()].map(([group, list]) => `
+    <div class="card">
+      <h3>${esc(group)} <span class="muted">${list.filter((e) => e.earned).length}/${list.length}</span></h3>
+      <ul class="achievement-list">
+        ${list.map((e) => {
+          const name = loc(e.names, humanizeKey(e.id));
+          const desc = e.hidden && !e.earned ? t("achievements.hiddenDesc") : loc(e.descs, "");
+          return `<li class="achievement ${e.earned ? "earned" : "locked"}">
+            <span class="achievement-emoji">${esc(e.emoji || "🏆")}</span>
+            <span class="achievement-text"><strong>${esc(name)}</strong><small>${esc(desc)}</small></span>
+            <span class="achievement-date">${e.earned ? esc(e.earned_at ? formatTs(e.earned_at) : "✓") : ""}</span>
+          </li>`;
+        }).join("")}
+      </ul>
+    </div>`).join("");
+  const stats = (ach.lifetime_stats || []).map((s) =>
+    `<li><span>${esc(s.name)}</span><span>${fmt(s.value)}</span></li>`).join("");
+  const filterBtn = (key) =>
+    `<button type="button" class="chip ${filter === key ? "active" : ""}" data-ach-filter="${key}">${esc(t(`achievements.filter.${key}`))}</button>`;
+
+  panel.innerHTML = `
+    <div class="card">
+      <h3>${esc(t("achievements.title"))}</h3>
+      <p>${esc(t("achievements.summary", {
+        earned: ach.earned_count || 0, total: ach.total_count || 0,
+        hidden: ach.hidden_earned_count || 0, hiddenTotal: ach.hidden_total_count || 0,
+      }))}</p>
+      <div class="chip-row">${filterBtn("all")}${filterBtn("earned")}${filterBtn("open")}</div>
+    </div>
+    ${entries.length ? `<div class="grid-2">${groupHtml}</div>` : `<p class="empty-state">${esc(t("achievements.empty"))}</p>`}
+    ${stats ? `<div class="card"><h3>${esc(t("achievements.lifetimeStats"))}</h3><ul class="list-compact">${stats}</ul></div>` : ""}`;
+
+  panel.querySelectorAll("[data-ach-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.achievementFilter = btn.dataset.achFilter;
+      renderAchievements(d);
+    });
+  });
+}
+
+function renderRaidsCard(raids) {
+  if (!raids) return "";
+  const bosses = (raids.bosses || []).map((b) =>
+    `<li><span>${esc(b.emoji)} ${esc(b.name)} <small class="muted">${esc(t("raids.combatLevel", { level: b.combat_level_required ?? "?" }))}</small></span><span>${fmt(b.kills)}</span></li>`
+  ).join("");
+  const mercs = (raids.mercenaries || []).map((m) =>
+    `<li><span>${esc(m.emoji || "")} ${esc(m.name)}${m.tier ? ` <small class="muted">${esc(humanizeKey(m.tier))}</small>` : ""}</span><span>${esc(formatCooldown(m.expires_at))}</span></li>`
+  ).join("");
+  return `
+    <div class="card">
+      <h3>${esc(t("raids.title"))}</h3>
+      <h4>${esc(t("raids.bossKills"))}</h4>
+      <ul class="list-compact">${bosses || `<li>${esc(t("empty.none"))}</li>`}</ul>
+      <h4>${esc(t("raids.mercenaries"))}</h4>
+      <ul class="list-compact">${mercs || `<li>${esc(t("raids.noMercenaries"))}</li>`}</ul>
+    </div>`;
+}
+
+function renderSiegeCard(siege) {
+  if (!siege?.has_data) return "";
+  const wb = siege.warband;
+  const warband = wb
+    ? `<p class="siege-warband">${esc(wb.faction_emoji)} <strong>${esc(loc(wb.faction_names, humanizeKey(wb.faction)))}</strong>
+        · ${esc(t("siege.threat", { n: wb.threat }))}${wb.warlord ? ` · ${esc(t("siege.warlord"))}` : ""}
+        · ${esc(wb.paused ? t("siege.paused") : t("siege.arrives", { time: formatTs(wb.arrives_at) }))}</p>`
+    : `<p class="muted">${esc(t("siege.noWarband"))}</p>`;
+  const loadout = (siege.loadout || []).map((s) =>
+    `<li><span>${esc(t(`siege.slot.${s.slot}`))}</span><span>${esc(s.name || t("siege.best"))}</span></li>`
+  ).join("");
+  const history = (siege.history || []).slice(0, 15).map((h) => `
+    <tr>
+      <td>${esc(formatTs(h.at))}</td>
+      <td>${esc(h.faction_emoji)} ${esc(loc(h.faction_names, humanizeKey(h.faction)))}${h.warlord ? " 👑" : ""}</td>
+      <td>${h.threat}</td>
+      <td>${fmt(h.kills)}</td>
+      <td>${esc(h.held ? t("siege.held") : t("siege.breached"))}</td>
+    </tr>`).join("");
+  return `
+    <div class="card">
+      <h3>${esc(t("siege.title"))}${siege.enabled ? "" : ` <span class="badge">${esc(t("siege.off"))}</span>`}</h3>
+      ${warband}
+      <ul class="list-compact">
+        <li><span>${esc(t("siege.currentThreat"))}</span><span>${siege.threat} (${esc(t("siege.best"))}: ${siege.best_threat})</span></li>
+        <li><span>${esc(t("siege.record"))}</span><span>${siege.wins} / ${siege.losses}</span></li>
+        <li><span>${esc(t("siege.warlordsSlain"))}</span><span>${siege.warlords_slain}</span></li>
+        <li><span>${esc(t("siege.steadyHolds"))}</span><span>${siege.steady_holds}</span></li>
+        ${siege.guard_pet_name ? `<li><span>${esc(t("siege.guardPet"))}</span><span>${esc(siege.guard_pet_name)}</span></li>` : ""}
+        ${siege.guardian_earned ? `<li><span>${esc(t("siege.guardian"))}</span><span>✓</span></li>` : ""}
+      </ul>
+      <h4>${esc(t("siege.supplies"))}</h4>
+      <ul class="list-compact">${loadout}</ul>
+      ${history ? `<h4>${esc(t("siege.history"))}</h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>${esc(t("siege.when"))}</th><th>${esc(t("siege.faction"))}</th><th>${esc(t("siege.threatCol"))}</th><th>${esc(t("combat.kills"))}</th><th>${esc(t("siege.result"))}</th></tr></thead>
+        <tbody>${history}</tbody>
+      </table></div>` : ""}
+    </div>`;
+}
+
+function renderPetArenaHtml(arena) {
+  if (!arena?.has_data) return "";
+  const team = (arena.team || []).map((p) => esc(p.name)).join(", ");
+  const badges = (arena.badges || []).map((b) => esc(b.name)).join(", ");
+  return `
+    <h4>${esc(t("pets.arena"))}</h4>
+    <ul class="list-compact">
+      <li><span>${esc(t("pets.arenaWins"))}</span><span>${fmt(arena.wins)}${arena.ultimate_wins ? ` · ${esc(t("pets.ultimateWins", { n: arena.ultimate_wins }))}` : ""}</span></li>
+      ${team ? `<li><span>${esc(t("pets.team"))}</span><span>${team}</span></li>` : ""}
+      ${badges ? `<li><span>${esc(t("pets.badges"))}</span><span>${badges}</span></li>` : ""}
+      ${arena.run_name ? `<li><span>${esc(t("pets.run"))}</span><span>${esc(arena.run_name)} · ${esc(t("pets.runLeft", { n: arena.run_left }))}</span></li>` : ""}
+    </ul>`;
+}
+
+function renderStoryCard(story) {
+  if (!story?.has_data) return "";
+  const delivered = (story.delivered || []).map((s) =>
+    `<li><span>${esc(s.name)}</span><span>${esc(s.read ? t("story.read") : t("story.unread"))}</span></li>`
+  ).join("");
+  return `
+    <div class="card">
+      <h3>${esc(t("story.title"))}</h3>
+      <ul class="list-compact">
+        <li><span>${esc(t("story.chapter"))}</span><span>${story.chapter}</span></li>
+        ${story.island_name ? `<li><span>${esc(t("story.island"))}</span><span>${esc(story.island_name)}</span></li>` : ""}
+        <li><span>${esc(t("story.unreadCount"))}</span><span>${story.unread_count}</span></li>
+      </ul>
+      ${delivered ? `<h4>${esc(t("story.delivered"))}</h4><ul class="list-compact">${delivered}</ul>` : ""}
+    </div>`;
+}
+
 function renderEquipment(d) {
   const loadouts = (d.loadouts || []).map((loadout) => `
     <div class="card">
@@ -2457,6 +2659,8 @@ function renderEquipment(d) {
           </div>`).join("")}
       </div>
     </div>
+    ${renderEnchantingCard(d.enchanting)}
+    ${renderGearPresetsCard(d.gear_presets)}
     ${loadouts}`;
 }
 
@@ -2703,6 +2907,7 @@ function renderQuests(d) {
     ${weeklyNote}
     ${renderQuestResetsPanel(d.quests?.resets, q.tab)}
     ${q.tab === "guild" ? renderGuildMetaQuestPanel(d.guild_meta) : ""}
+    ${q.tab === "story" ? renderStoryCard(d.story) : ""}
     <div class="card">
       <table>
         <thead><tr>
@@ -2983,6 +3188,8 @@ function renderCombat(d) {
   const none = `<li>${esc(t("empty.none"))}</li>`;
   document.getElementById("tab-combat").innerHTML = `
     <div class="grid-2">
+      ${renderRaidsCard(d.raids)}
+      ${renderSiegeCard(d.siege)}
       ${renderCombatLoadoutHtml(d.combat?.loadout)}
       <div class="card">
         <h3>${esc(t("combat.enemyKills"))}</h3>

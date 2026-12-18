@@ -14,6 +14,81 @@ IMPORTANT_TOP_LEVEL_KEYS = frozenset({
     "skillLevels", "skillXp", "inventory", "flags",
 })
 
+# PlayerFlags keys (see game_data/save_schema.json, synced from upstream PlayerModels.kt).
+# HANDLED: parsed and shown by the viewer (parser.py reads each one).
+# IGNORED: app-only UI toggles, cosmetics, migration markers and transient state.
+# A flag outside both sets is reported as "unknown_flag" (info) on import, and
+# test_save_schema.py fails when upstream adds a key that is in neither set.
+HANDLED_FLAG_KEYS = frozenset({
+    "active_blessing_expires_at", "active_blessing_key", "active_boss_repeat_index",
+    "active_boss_repeat_snapshot", "active_boss_repeat_total", "active_dungeon_repeat_index",
+    "active_dungeon_repeat_snapshot", "active_dungeon_repeat_total", "active_potion_key",
+    "active_slayer_task", "active_spell", "active_weapon_slot", "armor_loadouts",
+    "backup_count", "backup_folder_uri", "backup_frequency", "boss_coin_day",
+    "boss_coin_kills_by_boss", "bulk_sell_receipts", "carnival_difficulties",
+    "carnival_hammer_strike_cooldown_at", "carnival_higher_lower_cooldown_at",
+    "carnival_item_appraisal_cooldown_at", "carnival_potion_sequence_cooldown_at",
+    "carnival_ring_toss_cooldown_at", "carnival_shell_game_cooldown_at", "carnival_tab",
+    "character_created_at", "character_gender", "character_name", "character_race",
+    "compact_numbers", "current_hp", "daily_quest_claimed", "daily_quest_generated_at",
+    "daily_quest_ids", "daily_quest_next_reset_at", "daily_quest_progress", "daily_reset_hour",
+    "divine_pity_misses", "dungeon_last_run_stats", "dungeon_runs", "dwarven_pity_claims",
+    "elder_craft_queue", "elder_isle_unlocked", "elder_isle_welcomed", "elder_quests_completed",
+    "elder_skill_levels", "elder_skill_xp", "embedded_sigils", "enchantments", "enemy_kills",
+    "equipped_arrows", "equipped_food", "equipped_runes", "equipped_title",
+    "expedition_pity_runs", "farming_fertilizer", "font_scale", "food_eat_order",
+    "food_eat_threshold_pct", "foretelled_tasks", "gear_presets", "guild_daily_claimed",
+    "guild_daily_generated_at", "guild_daily_ids", "guild_daily_next_reset_at",
+    "guild_daily_progress", "guild_daily_tier_counts", "guild_quest_reset_levels",
+    "guild_reputation", "heirloom_mirror_targets", "heirloom_xp", "hidden_achievements",
+    "hired_mercenaries", "hired_worker", "hired_worker_2", "hoed_plots", "house",
+    "house_blueprints", "house_draft", "ironman", "ironman_race_locked", "island_name",
+    "last_backup_at", "last_backup_error", "last_backup_ok", "last_crop_by_patch",
+    "last_fertilizer_key", "last_seen_version_code", "lifetime_stats", "locked_items",
+    "magic_bean_planted", "magic_loadout_spell_name", "monument_fund", "monument_tier",
+    "monument_touch_day", "on_elder_isle", "pending_enchant", "pending_slayer_dungeon_key",
+    "pending_slayer_dungeon_name", "pet_arena_banked", "pet_arena_run_key",
+    "pet_arena_run_left", "pet_arena_starter", "pet_arena_wins", "pet_badges",
+    "pet_challenge_team", "pet_team", "pet_ultimate_wins", "player_notes",
+    "plot_hoeing_ends_at", "plot_hoeing_started_at", "prestige_last_respec_at",
+    "prestige_nodes", "prestige_points_earned", "prestige_xp_boosts", "race_last_changed_at",
+    "ranged_loadout_arrow_key", "recent_sessions", "sea_serpent_defeated",
+    "seasonal_banners_earned", "seasonal_boss_token_day", "seasonal_boss_tokens_today",
+    "seasonal_bounty_daily_stamp", "seasonal_bounty_event_id", "seasonal_bounty_next_reset_at",
+    "seasonal_bounty_progress", "seasonal_bounty_slot_cooldown", "seasonal_bounty_slots",
+    "seasonal_market_purchases", "seasonal_minigame_cooldown_at", "seasonal_minigame_easy_mode",
+    "seasonal_reward_tiers_claimed", "seasonal_tokens_by_event", "seen_item_keys",
+    "session_queue", "shop_keep_one_of_each", "siege_best_threat", "siege_guard_pet",
+    "siege_guardian_earned", "siege_history", "siege_last_collected_at",
+    "siege_last_sighted_day", "siege_loadout", "siege_losses", "siege_steady_holds",
+    "siege_threat", "siege_warband", "siege_warlords_slain", "siege_wins", "sieges_off",
+    "skill_prestige", "skilling_dungeon_notes", "slayer_points", "story_chapter",
+    "story_counters", "story_delivered", "story_read", "story_started", "theme_preference",
+    "tower_attack_bonus", "tower_best_floor", "tower_coin_bonus_pct", "tower_current_floor",
+    "tower_defense_bonus", "tower_hp_bonus", "tower_milestones", "tower_xp_bonus_pct",
+    "town_building_tiers", "unlocked_dungeons", "unlocked_titles", "weekly_bonus_claimed",
+    "weekly_quest_claimed", "weekly_quest_generated_at", "weekly_quest_ids",
+    "weekly_quest_next_reset_at", "weekly_quest_progress", "xp_boost_expires_at",
+    "xp_boost_last_purchase_at",
+})
+
+IGNORED_FLAG_KEYS = frozenset({
+    "battery_prompt_shown", "character_beard_color", "character_beard_style",
+    "character_eye_style", "character_hair_color", "character_hair_style",
+    "character_setup_done", "character_skin_tone", "collapsible_town_grid",
+    "guild_cape_backfill_done", "guild_daily_migration_done", "hidden_announced",
+    "hide_completed_quests", "island_name_asked", "pet_arena_queue", "pet_auto_feed",
+    "pet_treat_order", "pet_treats_excluded", "prestige_points_migrated", "profile_layout",
+    "seasonal_banner_reshown_event_id", "show_character_viewer", "show_crown",
+    "show_journal_button", "show_monument_touch_indicator", "show_prestige_notifications",
+    "show_quest_dots", "show_recent_activity_log", "show_seasonal_events",
+    "show_session_end_time", "show_stats_bar", "siege_last_replay", "skill_color_mode",
+    "story_popup_queue", "story_popups", "story_prompt_pending", "story_tab_visible",
+    "swipe_between_tabs", "town_grid_expanded",
+})
+
+KNOWN_FLAG_KEYS = HANDLED_FLAG_KEYS | IGNORED_FLAG_KEYS
+
 Issue = dict[str, Any]
 
 
@@ -57,6 +132,16 @@ def analyze_save(raw: Any, nested_parse_failures: list[str] | None = None) -> li
             field=key,
             params={"field": key},
         ))
+
+    flags = raw.get("flags")
+    if isinstance(flags, dict):
+        for key in sorted(set(map(str, flags)) - KNOWN_FLAG_KEYS):
+            issues.append(issue(
+                "info", "unknown_flag",
+                f'Unknown game flag: "{key}" (added by a game update? not shown yet).',
+                field=f"flags.{key}",
+                params={"field": key},
+            ))
 
     for key in sorted(IMPORTANT_TOP_LEVEL_KEYS - present):
         issues.append(issue(

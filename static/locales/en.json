@@ -17,7 +17,8 @@
     "events": "Events",
     "history": "History",
     "data": "Data",
-    "backup": "Backup"
+    "backup": "Backup",
+    "achievements": "Achievements"
   },
   "settings": {
     "language": "Language",
@@ -87,7 +88,8 @@
     "invalid_farming_patch": "Farming patch #{index} was skipped.",
     "missing_character_name": "No character name found in save.",
     "invalid_quest_ids": "Quest IDs ({label}) are not a list.",
-    "invalid_quest_progress": "Quest progress ({label}) is not an object."
+    "invalid_quest_progress": "Quest progress ({label}) is not an object.",
+    "unknown_flag": "Unknown game flag: \"{field}\" (added by a game update? not shown yet)."
   },
   "meta": {
     "export": "Export",
@@ -267,7 +269,8 @@
   },
   "equipment": {
     "title": "Equipment",
-    "loadout": "{style} loadout"
+    "loadout": "{style} loadout",
+    "preset": "Gear preset: {name}"
   },
   "quests": {
     "story": "Story",
@@ -633,5 +636,85 @@
     "completedItem": "{group}{name}: {current} / {target}",
     "completedItemGroup": "{name}: ",
     "groupCompleted": "Group completed: {name}"
+  },
+  "enchanting": {
+    "title": "Enchantments",
+    "count": "{items} items · {lines} enchants",
+    "item": "Item",
+    "enchants": "Enchants",
+    "equipped": "equipped",
+    "pending": "Pending roll on {item}"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "summary": "{earned} of {total} achievements earned · hidden: {hidden} of {hiddenTotal}",
+    "hiddenGroup": "Hidden",
+    "otherGroup": "Other",
+    "hiddenDesc": "Hidden until earned",
+    "empty": "No achievement data in this save.",
+    "lifetimeStats": "Lifetime stats",
+    "filter": {
+      "all": "All",
+      "earned": "Earned",
+      "open": "Open"
+    }
+  },
+  "raids": {
+    "title": "Raids",
+    "bossKills": "Raid boss kills",
+    "combatLevel": "combat {level}",
+    "mercenaries": "Mercenaries under contract",
+    "noMercenaries": "No mercenaries hired"
+  },
+  "siege": {
+    "title": "Town siege",
+    "off": "off",
+    "threat": "Threat {n}",
+    "warlord": "Warlord",
+    "paused": "paused",
+    "arrives": "arrives {time}",
+    "noWarband": "No warband sighted.",
+    "currentThreat": "Threat level",
+    "best": "best",
+    "record": "Held / breached",
+    "warlordsSlain": "Warlords slain",
+    "steadyHolds": "Steady holds",
+    "guardPet": "Guard pet",
+    "guardian": "Guardian earned",
+    "supplies": "Supplies",
+    "history": "Recent sieges",
+    "when": "When",
+    "faction": "Faction",
+    "threatCol": "Threat",
+    "result": "Result",
+    "held": "held",
+    "breached": "breached",
+    "slot": {
+      "arrows": "Arrows",
+      "runes": "Runes",
+      "logs": "Cauldron logs",
+      "food": "Food",
+      "spikes": "Spikes",
+      "repair": "Repairs"
+    }
+  },
+  "pets": {
+    "level": "Lv {n}",
+    "arena": "Pet Arena",
+    "arenaWins": "Arena wins",
+    "ultimateWins": "{n} ultimate",
+    "team": "Team",
+    "badges": "Badges",
+    "run": "Current run",
+    "runLeft": "{n} fights left"
+  },
+  "story": {
+    "title": "Story",
+    "chapter": "Chapter",
+    "island": "Island",
+    "unreadCount": "Unread letters",
+    "delivered": "Delivered",
+    "read": "read",
+    "unread": "unread"
   }
 }

@@ -1,0 +1,1738 @@
+{
+  "achievements": [
+    {
+      "desc": {
+        "de": "Erreiche Gesamtlevel 50",
+        "en": "Reach total level 50"
+      },
+      "emoji": "⚔️",
+      "group": "Levelling",
+      "hidden": false,
+      "id": "total_50",
+      "name": {
+        "de": "Abenteuer",
+        "en": "Adventurer"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Gesamtlevel 100",
+        "en": "Reach total level 100"
+      },
+      "emoji": "🗺️",
+      "group": "Levelling",
+      "hidden": false,
+      "id": "total_100",
+      "name": {
+        "de": "Geselle",
+        "en": "Journeyman"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Gesamtlevel 250",
+        "en": "Reach total level 250"
+      },
+      "emoji": "📈",
+      "group": "Levelling",
+      "hidden": false,
+      "id": "total_250",
+      "name": {
+        "de": "Abgebrüht",
+        "en": "Seasoned"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Gesamtlevel 500",
+        "en": "Reach total level 500"
+      },
+      "emoji": "🏅",
+      "group": "Levelling",
+      "hidden": false,
+      "id": "total_500",
+      "name": {
+        "de": "Veteran",
+        "en": "Veteran"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Gesamtlevel 750",
+        "en": "Reach total level 750"
+      },
+      "emoji": "🥇",
+      "group": "Levelling",
+      "hidden": false,
+      "id": "total_750",
+      "name": {
+        "de": "Meister",
+        "en": "Master"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Gesamtlevel 1000",
+        "en": "Reach total level 1000"
+      },
+      "emoji": "🌟",
+      "group": "Levelling",
+      "hidden": false,
+      "id": "total_1000",
+      "name": {
+        "de": "Legende",
+        "en": "Legend"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Gesamtlevel 1500",
+        "en": "Reach total level 1500"
+      },
+      "emoji": "👑",
+      "group": "Levelling",
+      "hidden": false,
+      "id": "total_1500",
+      "name": {
+        "de": "Meister",
+        "en": "Champion"
+      }
+    },
+    {
+      "desc": {
+        "de": "Bringe eine beliebige Fähigkeit auf Level 99",
+        "en": "Max any skill to level 99"
+      },
+      "emoji": "💯",
+      "group": "Levelling",
+      "hidden": false,
+      "id": "skill_99",
+      "name": {
+        "de": "Erste Meisterung",
+        "en": "First Mastery"
+      }
+    },
+    {
+      "desc": {
+        "de": "Bringe alle Fähigkeiten auf Level 99",
+        "en": "Max all skills to level 99"
+      },
+      "emoji": "🏆",
+      "group": "Levelling",
+      "hidden": false,
+      "id": "all_99",
+      "name": {
+        "de": "Perfektionist",
+        "en": "Completionist"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Kampflevel 10",
+        "en": "Reach combat level 10"
+      },
+      "emoji": "🗡️",
+      "group": "Combat",
+      "hidden": false,
+      "id": "combat_10",
+      "name": {
+        "de": "Kämpfer",
+        "en": "Fighter"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Kampflevel 30",
+        "en": "Reach combat level 30"
+      },
+      "emoji": "⚔️",
+      "group": "Combat",
+      "hidden": false,
+      "id": "combat_30",
+      "name": {
+        "de": "Krieger",
+        "en": "Warrior"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Kampflevel 50",
+        "en": "Reach combat level 50"
+      },
+      "emoji": "🛡️",
+      "group": "Combat",
+      "hidden": false,
+      "id": "combat_50",
+      "name": {
+        "de": "Meister",
+        "en": "Champion"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Kampflevel 75",
+        "en": "Reach combat level 75"
+      },
+      "emoji": "💀",
+      "group": "Combat",
+      "hidden": false,
+      "id": "combat_75",
+      "name": {
+        "de": "Elite",
+        "en": "Elite"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Kampflevel 99",
+        "en": "Reach combat level 99"
+      },
+      "emoji": "👹",
+      "group": "Combat",
+      "hidden": false,
+      "id": "combat_99",
+      "name": {
+        "de": "Held",
+        "en": "Hero"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche das maximale Kampflevel von 113",
+        "en": "Reach the maximum combat level of 113"
+      },
+      "emoji": "🏆",
+      "group": "Combat",
+      "hidden": false,
+      "id": "combat_113",
+      "name": {
+        "de": "Höchstes Kampflevel",
+        "en": "Max Combat"
+      }
+    },
+    {
+      "desc": {
+        "de": "Schließe 1 Quest ab",
+        "en": "Complete 1 quest"
+      },
+      "emoji": "📜",
+      "group": "Quests",
+      "hidden": false,
+      "id": "quest_1",
+      "name": {
+        "de": "Missionar",
+        "en": "Quester"
+      }
+    },
+    {
+      "desc": {
+        "de": "Schließe 5 Quests ab",
+        "en": "Complete 5 quests"
+      },
+      "emoji": "📜",
+      "group": "Quests",
+      "hidden": false,
+      "id": "quest_5",
+      "name": {
+        "de": "Passioniert",
+        "en": "Dedicated"
+      }
+    },
+    {
+      "desc": {
+        "de": "Schließe 25 Quests ab",
+        "en": "Complete 25 quests"
+      },
+      "emoji": "📚",
+      "group": "Quests",
+      "hidden": false,
+      "id": "quest_25",
+      "name": {
+        "de": "Bluthund",
+        "en": "Quest Hound"
+      }
+    },
+    {
+      "desc": {
+        "de": "Schließe 50 Quests ab",
+        "en": "Complete 50 quests"
+      },
+      "emoji": "🏅",
+      "group": "Quests",
+      "hidden": false,
+      "id": "quest_50",
+      "name": {
+        "de": "Meister der Quests",
+        "en": "Quest Master"
+      }
+    },
+    {
+      "desc": {
+        "de": "Schließe alle Quests ab",
+        "en": "Complete all quests"
+      },
+      "emoji": "🏆",
+      "group": "Quests",
+      "hidden": false,
+      "id": "quest_all",
+      "name": {
+        "de": "Aufgabenchampion",
+        "en": "Quest Champion"
+      }
+    },
+    {
+      "desc": {
+        "de": "Zähme dein erstes Haustier",
+        "en": "Collect your first pet"
+      },
+      "emoji": "🐾",
+      "group": "Collection",
+      "hidden": false,
+      "id": "pet_first",
+      "name": {
+        "de": "Tierfreund",
+        "en": "Animal Friend"
+      }
+    },
+    {
+      "desc": {
+        "de": "Zähmt alle Haustiere",
+        "en": "Collect all pets"
+      },
+      "emoji": "🦁",
+      "group": "Collection",
+      "hidden": false,
+      "id": "pet_all",
+      "name": {
+        "de": "Wanderzirkus",
+        "en": "Menagerie"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erhöhe das Prestige einer beliebigen Fähigkeit zum ersten Mal",
+        "en": "Prestige any skill for the first time"
+      },
+      "emoji": "⭐",
+      "group": "Prestige",
+      "hidden": false,
+      "id": "prestige_first",
+      "name": {
+        "de": "Erster Neustart",
+        "en": "First Reset"
+      }
+    },
+    {
+      "desc": {
+        "de": "Kaufe deine erste Verbesserung in einem Prestige Baum",
+        "en": "Purchase your first prestige tree upgrade"
+      },
+      "emoji": "🌱",
+      "group": "Prestige",
+      "hidden": false,
+      "id": "prestige_node_first",
+      "name": {
+        "de": "Sich verzweigend",
+        "en": "Branching Out"
+      }
+    },
+    {
+      "desc": {
+        "de": "Kaufe jede Verbesserung in einem Prestige Pfad",
+        "en": "Purchase every upgrade in one prestige path"
+      },
+      "emoji": "🏁",
+      "group": "Prestige",
+      "hidden": false,
+      "id": "prestige_path_complete",
+      "name": {
+        "de": "Am Ende des Pfades",
+        "en": "End of the Line"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erhöhe das Prestige aller Fähigkeiten mindestens einmal",
+        "en": "Prestige all skills at least once"
+      },
+      "emoji": "⭐⭐",
+      "group": "Prestige",
+      "hidden": false,
+      "id": "prestige_all_1",
+      "name": {
+        "de": "Tabula Rasa",
+        "en": "Clean Slate"
+      }
+    },
+    {
+      "desc": {
+        "de": "Kaufe jede Verbesserung in dem Prestige Baum einer Fähigkeit",
+        "en": "Purchase every upgrade in one skill's prestige tree"
+      },
+      "emoji": "🌟",
+      "group": "Prestige",
+      "hidden": false,
+      "id": "prestige_tree_one",
+      "name": {
+        "de": "Gemeistert",
+        "en": "Mastered"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Prestige 3 bei allen Fähigkeiten",
+        "en": "Reach Prestige 3 on every skill"
+      },
+      "emoji": "👑",
+      "group": "Prestige",
+      "hidden": false,
+      "id": "prestige_all_3",
+      "name": {
+        "de": "Wahres Ansehen",
+        "en": "True Prestige"
+      }
+    },
+    {
+      "desc": {
+        "de": "Baue ein Stadtgebäude zum ersten Mal aus",
+        "en": "Upgrade any town building for the first time"
+      },
+      "emoji": "🏗️",
+      "group": "Town",
+      "hidden": false,
+      "id": "town_first_upgrade",
+      "name": {
+        "de": "Erste Renovierung",
+        "en": "First Renovation"
+      }
+    },
+    {
+      "desc": {
+        "de": "Baue alle Stadtgebäude auf mindestens Stufe 1 aus",
+        "en": "Upgrade every town building to at least Tier 1"
+      },
+      "emoji": "🏘️",
+      "group": "Town",
+      "hidden": false,
+      "id": "town_all_tier1",
+      "name": {
+        "de": "Stadtverbesserer",
+        "en": "Town Improver"
+      }
+    },
+    {
+      "desc": {
+        "de": "Baue ein Stadtgebäude auf die maximale Stufe aus",
+        "en": "Upgrade any single town building to the maximum tier"
+      },
+      "emoji": "🏰",
+      "group": "Town",
+      "hidden": false,
+      "id": "town_one_maxed",
+      "name": {
+        "de": "Meisterbaumeister",
+        "en": "Master Builder"
+      }
+    },
+    {
+      "desc": {
+        "de": "Baue alle Stadtgebäude auf die maximale Stufe aus",
+        "en": "Upgrade every town building to the maximum tier"
+      },
+      "emoji": "👑",
+      "group": "Town",
+      "hidden": false,
+      "id": "town_all_maxed",
+      "name": {
+        "de": "Stadt der Legenden",
+        "en": "Town of Legend"
+      }
+    },
+    {
+      "desc": {
+        "de": "Gewinne deinen ersten Haustier Arena Wettkampf",
+        "en": "Win your first Pet Arena battle"
+      },
+      "emoji": "🏟️",
+      "group": "Arena",
+      "hidden": false,
+      "id": "arena_first_win",
+      "name": {
+        "de": "Erster Sieg",
+        "en": "First Victory"
+      }
+    },
+    {
+      "desc": {
+        "de": "Entwickle ein Haustier, indem du es auf Level 30 bringst",
+        "en": "Evolve a pet by reaching level 30"
+      },
+      "emoji": "✨",
+      "group": "Arena",
+      "hidden": false,
+      "id": "arena_evolution",
+      "name": {
+        "de": "Da tut sich was",
+        "en": "Something Is Happening"
+      }
+    },
+    {
+      "desc": {
+        "de": "Trainiere ein Haustier bis zum Level 99",
+        "en": "Train a pet to level 99"
+      },
+      "emoji": "💞",
+      "group": "Arena",
+      "hidden": false,
+      "id": "arena_pet_99",
+      "name": {
+        "de": "Beste Freunde",
+        "en": "Best Friends"
+      }
+    },
+    {
+      "desc": {
+        "de": "Gewinne alle 8 Haustier Arena Abzeichen",
+        "en": "Earn all 8 Pet Arena badges"
+      },
+      "emoji": "🏅",
+      "group": "Arena",
+      "hidden": false,
+      "id": "arena_all_badges",
+      "name": {
+        "de": "Arena-Champion",
+        "en": "Arena Champion"
+      }
+    },
+    {
+      "desc": {
+        "de": "Besiege Aetherion in der ultimativen Herausforderung.",
+        "en": "Defeat Aetherion in the Ultimate Challenge"
+      },
+      "emoji": "🐲",
+      "group": "Arena",
+      "hidden": false,
+      "id": "arena_ultimate",
+      "name": {
+        "de": "Das erste Biest",
+        "en": "The First Beast"
+      }
+    },
+    {
+      "desc": {
+        "de": "Lass ein Haustier mithilfe eines doppelten Drops aufsteigen",
+        "en": "Ascend a pet with a duplicate drop"
+      },
+      "emoji": "⭐",
+      "group": "Arena",
+      "hidden": false,
+      "id": "arena_ascend",
+      "name": {
+        "de": "Wie ein Ei dem anderen",
+        "en": "Seeing Double"
+      }
+    },
+    {
+      "desc": {
+        "de": "Lass ein Haustier vollständig bis zur legendären Stärke aufsteigen",
+        "en": "Fully ascend a pet to Legendary strength"
+      },
+      "emoji": "🌟",
+      "group": "Arena",
+      "hidden": false,
+      "id": "arena_ascend_max",
+      "name": {
+        "de": "Höchstform",
+        "en": "Peak Form"
+      }
+    },
+    {
+      "desc": {
+        "de": "Verteidige die Stadtmauern während einer Belagerung",
+        "en": "Hold the town walls in a siege"
+      },
+      "emoji": "🏰",
+      "group": "Sieges",
+      "hidden": false,
+      "id": "siege_first",
+      "name": {
+        "de": "Halte die Stellung",
+        "en": "Hold the Line"
+      }
+    },
+    {
+      "desc": {
+        "de": "Wehre eine Belagerung ab, während die Mauer mindestens die Hälfte ihrer TP behält",
+        "en": "Hold a siege with the wall at half its HP or more"
+      },
+      "emoji": "🧱",
+      "group": "Sieges",
+      "hidden": false,
+      "id": "siege_steady",
+      "name": {
+        "de": "Nicht einen Kratzer",
+        "en": "Not a Scratch"
+      }
+    },
+    {
+      "desc": {
+        "de": "Töte einen Kriegsherrn, der eine Belagerung anführt",
+        "en": "Slay a warlord leading a siege"
+      },
+      "emoji": "⚔️",
+      "group": "Sieges",
+      "hidden": false,
+      "id": "siege_warlord",
+      "name": {
+        "de": "Das Ende des Kriegsherrn",
+        "en": "Warlord's End"
+      }
+    },
+    {
+      "desc": {
+        "de": "Verteidige die Mauern gegen eine Kriegerbande der Bedrohungsstufe 25",
+        "en": "Hold the walls against a threat 25 warband"
+      },
+      "emoji": "🛡️",
+      "group": "Sieges",
+      "hidden": false,
+      "id": "siege_threat_25",
+      "name": {
+        "de": "Ungebrochen",
+        "en": "Unbroken"
+      }
+    },
+    {
+      "desc": {
+        "de": "Verteidige die Mauern gegen eine Kriegerbande der Bedrohungsstufe 50",
+        "en": "Hold the walls against a threat 50 warband"
+      },
+      "emoji": "👑",
+      "group": "Sieges",
+      "hidden": false,
+      "id": "siege_threat_50",
+      "name": {
+        "de": "Die letzte Bastion",
+        "en": "The Last Bastion"
+      }
+    },
+    {
+      "desc": {
+        "de": "Töte den Leerenherold und erhalte das Wächter-Rüstungsset",
+        "en": "Slay the Void Herald and earn the Guardian armor set"
+      },
+      "emoji": "⚜️",
+      "group": "Sieges",
+      "hidden": false,
+      "id": "siege_guardian",
+      "name": {
+        "de": "Wächter des Reiches",
+        "en": "Guardian of the Realm"
+      }
+    },
+    {
+      "desc": {
+        "de": "Säubere die erste Etage des Unendlichen Turms",
+        "en": "Clear your first Infinite Tower floor"
+      },
+      "emoji": "🗼",
+      "group": "Tower",
+      "hidden": false,
+      "id": "tower_first_floor",
+      "name": {
+        "de": "Erster Schritt",
+        "en": "First Step"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche die 10. Etage des Unendlichen Turms",
+        "en": "Reach floor 10 in the Infinite Tower"
+      },
+      "emoji": "🗼",
+      "group": "Tower",
+      "hidden": false,
+      "id": "tower_floor_10",
+      "name": {
+        "de": "Turmneuling",
+        "en": "Tower Initiate"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche die 50. Etage des Unendlichen Turms",
+        "en": "Reach floor 50 in the Infinite Tower"
+      },
+      "emoji": "🗼",
+      "group": "Tower",
+      "hidden": false,
+      "id": "tower_floor_50",
+      "name": {
+        "de": "Treppensteigen",
+        "en": "Climbing Higher"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche die 100. Etage des Unendlichen Turms",
+        "en": "Reach floor 100 in the Infinite Tower"
+      },
+      "emoji": "🏆",
+      "group": "Tower",
+      "hidden": false,
+      "id": "tower_floor_100",
+      "name": {
+        "de": "Jahrhundert-Treppensteiger",
+        "en": "Century Climber"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche die 250. Etages des Unendlichen Turms",
+        "en": "Reach floor 250 in the Infinite Tower"
+      },
+      "emoji": "👑",
+      "group": "Tower",
+      "hidden": false,
+      "id": "tower_floor_250",
+      "name": {
+        "de": "Eroberer der Leere",
+        "en": "Void Conqueror"
+      }
+    },
+    {
+      "desc": {
+        "de": "Sammle alle 25 Turmmeilensteine",
+        "en": "Claim all 25 tower milestones"
+      },
+      "emoji": "🌟",
+      "group": "Tower",
+      "hidden": false,
+      "id": "tower_all_milestones",
+      "name": {
+        "de": "Turm-Legende",
+        "en": "Tower Legend"
+      }
+    },
+    {
+      "desc": {
+        "de": "Verzaubere ein Ausrüstungsteil",
+        "en": "Enchant a piece of gear"
+      },
+      "emoji": "✨",
+      "group": "Enchanting",
+      "hidden": false,
+      "id": "enchant_first",
+      "name": {
+        "de": "Funke der Magie",
+        "en": "Spark of Magic"
+      }
+    },
+    {
+      "desc": {
+        "de": "Besitze eine perfekte Verzauberung",
+        "en": "Hold a Perfect enchant"
+      },
+      "emoji": "💫",
+      "group": "Enchanting",
+      "hidden": false,
+      "id": "enchant_perfect",
+      "name": {
+        "de": "Makellos",
+        "en": "Flawless"
+      }
+    },
+    {
+      "desc": {
+        "de": "Trage verzauberte Kopf-, Körper-, Bein- und Fußrüstung",
+        "en": "Wear enchanted head, body, legs and boots"
+      },
+      "emoji": "🛡️",
+      "group": "Enchanting",
+      "hidden": false,
+      "id": "enchant_full_armor",
+      "name": {
+        "de": "In Licht gewoben",
+        "en": "Woven in Light"
+      }
+    },
+    {
+      "desc": {
+        "de": "Besitze eine legendäre Verzauberung",
+        "en": "Hold a Legendary enchant"
+      },
+      "emoji": "🌟",
+      "group": "Enchanting",
+      "hidden": false,
+      "id": "enchant_legendary",
+      "name": {
+        "de": "Legende in Tinte",
+        "en": "Legend in Ink"
+      }
+    },
+    {
+      "desc": {
+        "de": "Verleihe einem Gegenstand eine zweite Verzauberungszeile",
+        "en": "Give an item a second enchant line"
+      },
+      "emoji": "🔱",
+      "group": "Enchanting",
+      "hidden": false,
+      "id": "enchant_second_line",
+      "name": {
+        "de": "Doppelt gesegnet",
+        "en": "Twice Blessed"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Verzauberungsstufe 99",
+        "en": "Reach level 99 Enchanting"
+      },
+      "emoji": "📜",
+      "group": "Enchanting",
+      "hidden": false,
+      "id": "enchant_99",
+      "name": {
+        "de": "Großmeister der Verzauberung",
+        "en": "Grand Enchanter"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche bei deinen Tagesquests eine Zwergen-Chance von 1/1",
+        "en": "Reach 1/1 Dwarven odds on your daily quests"
+      },
+      "emoji": "🌑",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "cursed",
+      "name": {
+        "de": "Verflucht",
+        "en": "Cursed"
+      }
+    },
+    {
+      "desc": {
+        "de": "Verfehle den wöchentlichen göttlichen Wurf so lange, bis ein Drop garantiert ist",
+        "en": "Miss the weekly Divine roll until a drop is guaranteed"
+      },
+      "emoji": "🙏",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "divine_denied",
+      "name": {
+        "de": "Göttliche Intervention vereitelt",
+        "en": "Divine Intervention Denied"
+      }
+    },
+    {
+      "desc": {
+        "de": "Absolviere 100 Sitzungen mit einer Fähigkeit, ohne dass ihr Haustier droppt",
+        "en": "Go 100 sessions in one skill without its pet dropping"
+      },
+      "emoji": "😾",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "pet_hater",
+      "name": {
+        "de": "Haustierhasser",
+        "en": "Pet Hater"
+      }
+    },
+    {
+      "desc": {
+        "de": "Gewinne 500 Kämpfe in Folge gegen denselben Boss, ohne dass sein Haustier droppt",
+        "en": "Win 500 fights in a row against one boss without its pet dropping"
+      },
+      "emoji": "🏜️",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "bone_dry",
+      "name": {
+        "de": "Völlig ausgetrocknet",
+        "en": "Bone Dry"
+      }
+    },
+    {
+      "desc": {
+        "de": "Besiege den Leerenherrscher 1.000-mal, ohne dass sein Haustier droppt",
+        "en": "Defeat the Void Sovereign 1,000 times without its pet dropping"
+      },
+      "emoji": "👁️",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "void_stares_back",
+      "name": {
+        "de": "Die Leere starrt zurück",
+        "en": "Void Stares Back"
+      }
+    },
+    {
+      "desc": {
+        "de": "Ernte 3.000-mal, ohne dass das Landwirtschafts-Haustier droppt",
+        "en": "Harvest 3,000 times without the farming pet dropping"
+      },
+      "emoji": "🥀",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "green_thumb_of_fate",
+      "name": {
+        "de": "Der grüne Daumen des Schicksals",
+        "en": "Green Thumb of Fate"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erhalte zweimal dasselbe Haustier innerhalb von 10 Minuten beim Sammeln oder Herstellen oder innerhalb von 10 Ernten in der Landwirtschaft",
+        "en": "Have the same pet drop twice within 10 minutes of gathering or crafting, or 10 farming harvests"
+      },
+      "emoji": "🔁",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "deja_vu",
+      "name": {
+        "de": "Déjà-vu",
+        "en": "Deja Vu"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erhalte einen Raid-Haustier-Drop innerhalb von 10 Kills nach dem vorherigen Drop",
+        "en": "Have a raid pet drop within 10 kills of its last drop"
+      },
+      "emoji": "⚡",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "back_to_back",
+      "name": {
+        "de": "Schlag auf Schlag",
+        "en": "Back to Back"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erhalte bei der ersten Tagesquest nach einem Drop einen Zwergen- oder göttlichen Drop",
+        "en": "Get a Dwarven or Divine drop on the first daily quest after a drop"
+      },
+      "emoji": "🍀",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "twice_blessed",
+      "name": {
+        "de": "Doppelt gesegnet",
+        "en": "Twice Blessed"
+      }
+    },
+    {
+      "desc": {
+        "de": "Töte 250.000 Gegner desselben Typs",
+        "en": "Kill 250,000 of a single enemy type"
+      },
+      "emoji": "☠️",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "exterminator",
+      "name": {
+        "de": "Ausrotter",
+        "en": "Exterminator"
+      }
+    },
+    {
+      "desc": {
+        "de": "Schließe denselben Dungeon 5.000-mal ab",
+        "en": "Clear the same dungeon 5,000 times"
+      },
+      "emoji": "🗝️",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "regular",
+      "name": {
+        "de": "Stammgast",
+        "en": "Regular"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Etage 500 im Unendlichen Turm",
+        "en": "Reach floor 500 in the Infinite Tower"
+      },
+      "emoji": "☁️",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "sky_500",
+      "name": {
+        "de": "Der Himmel ist nicht die Grenze",
+        "en": "Sky Is Not the Limit"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erreiche Etage 1.000 im Unendlichen Turm",
+        "en": "Reach floor 1,000 in the Infinite Tower"
+      },
+      "emoji": "🌌",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "sky_1000",
+      "name": {
+        "de": "Der Himmel ist nicht die Grenze II",
+        "en": "Sky Is Not the Limit II"
+      }
+    },
+    {
+      "desc": {
+        "de": "Entdecken Sie jedes Stück der Waffenkammer",
+        "en": "Discover every piece in the Armory"
+      },
+      "emoji": "🔍",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "seen_it_all",
+      "name": {
+        "de": "Alles schon gesehen",
+        "en": "Seen It All"
+      }
+    },
+    {
+      "desc": {
+        "de": "Jeden Titel freischalten",
+        "en": "Unlock every title"
+      },
+      "emoji": "🎖️",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "title_collector",
+      "name": {
+        "de": "Titelsammler",
+        "en": "Title Collector"
+      }
+    },
+    {
+      "desc": {
+        "de": "Spiele 365 Tage lang denselben Charakter",
+        "en": "Play the same character for 365 days"
+      },
+      "emoji": "🎂",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "veteran",
+      "name": {
+        "de": "Veteran",
+        "en": "Veteran"
+      }
+    },
+    {
+      "desc": {
+        "de": "1.000.000 Knochen vergraben",
+        "en": "Bury 1,000,000 bones"
+      },
+      "emoji": "⚰️",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "ossuary",
+      "name": {
+        "de": "Beinhaus",
+        "en": "Ossuary"
+      }
+    },
+    {
+      "desc": {
+        "de": "Besitze 1.000.000 Exemplare eines einzelnen Gegenstands",
+        "en": "Hold 1,000,000 of a single item"
+      },
+      "emoji": "📦",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "hoarder",
+      "name": {
+        "de": "Hamsterer",
+        "en": "Hoarder"
+      }
+    },
+    {
+      "desc": {
+        "de": "Besitze gleichzeitig 1.000.000.000 Münzen",
+        "en": "Hold 1,000,000,000 coins at once"
+      },
+      "emoji": "💰",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "scrooge",
+      "name": {
+        "de": "Dagobert",
+        "en": "Scrooge"
+      }
+    },
+    {
+      "desc": {
+        "de": "Überlebe eine vollständige Sitzung in einem Dungeon ab Level 60, ohne Ausrüstung anzulegen",
+        "en": "Survive a full session in a level 60+ dungeon with nothing equipped"
+      },
+      "emoji": "🙈",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "naked_and_afraid",
+      "name": {
+        "de": "Nackt und verängstigt",
+        "en": "Naked and Afraid"
+      }
+    },
+    {
+      "desc": {
+        "de": "Besiege Kur’zul nur mit Bronzeausrüstung und ohne Söldner",
+        "en": "Defeat Kur’zul wearing only bronze gear, with no mercenaries"
+      },
+      "emoji": "🥉",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "bronze_age",
+      "name": {
+        "de": "Bronzezeit",
+        "en": "Bronze Age"
+      }
+    },
+    {
+      "desc": {
+        "de": "Schließe die Hauptgeschichte im Ironman-Modus ab",
+        "en": "Finish the main story on an ironman"
+      },
+      "emoji": "⛓️",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "iron_will",
+      "name": {
+        "de": "Eiserner Wille",
+        "en": "Iron Will"
+      }
+    },
+    {
+      "desc": {
+        "de": "Stirb 100-mal im Kampf",
+        "en": "Die 100 times in combat"
+      },
+      "emoji": "👻",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "professional_corpse",
+      "name": {
+        "de": "Berufsleiche",
+        "en": "Professional Corpse"
+      }
+    },
+    {
+      "desc": {
+        "de": "Stirb innerhalb der ersten Minute eines Kampfes",
+        "en": "Die in the first minute of a fight"
+      },
+      "emoji": "⏱️",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "speedrun_any",
+      "name": {
+        "de": "Speedrun Any%",
+        "en": "Speedrun Any%"
+      }
+    },
+    {
+      "desc": {
+        "de": "Verkaufe ein zwergisches oder göttliches Ausrüstungsteil an den Laden",
+        "en": "Sell a Dwarven or Divine piece to the shop"
+      },
+      "emoji": "😭",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "buyers_remorse",
+      "name": {
+        "de": "Käuferreue",
+        "en": "Buyer's Remorse"
+      }
+    },
+    {
+      "desc": {
+        "de": "Setze deine Prestige-Knoten 25-mal zurück",
+        "en": "Respec your prestige nodes 25 times"
+      },
+      "emoji": "🤔",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "indecisive",
+      "name": {
+        "de": "Unentschlossen",
+        "en": "Indecisive"
+      }
+    },
+    {
+      "desc": {
+        "de": "Verkaufe 1.000.000 Gegenstände im Stapelverkauf",
+        "en": "Bulk-sell 1,000,000 items"
+      },
+      "emoji": "🗑️",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "junk_dealer",
+      "name": {
+        "de": "Schrotthändler",
+        "en": "Junk Dealer"
+      }
+    },
+    {
+      "desc": {
+        "de": "Verdiene bei jedem saisonalen Event ein Banner",
+        "en": "Earn a banner from every seasonal event"
+      },
+      "emoji": "🎪",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "festival_goer",
+      "name": {
+        "de": "Festivalbesucher",
+        "en": "Festival Goer"
+      }
+    },
+    {
+      "desc": {
+        "de": "Fordere 90 Tage in Folge jede Tagesquest ein",
+        "en": "Claim every daily quest for 90 days in a row"
+      },
+      "emoji": "📅",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "devoted",
+      "name": {
+        "de": "Hingabe",
+        "en": "Devoted"
+      }
+    },
+    {
+      "desc": {
+        "de": "Besitze jedes Haustier der Ältesteninsel",
+        "en": "Own every Elder Isle pet"
+      },
+      "emoji": "🐉",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "elder_obsession",
+      "name": {
+        "de": "Besessen von der Ältesteninsel",
+        "en": "Elder Obsession"
+      }
+    }
+  ],
+  "bosses": {
+    "balrog": {
+      "emoji": "🔥",
+      "name": "Gothic Ember, Ancient Flame of the Deep"
+    },
+    "brood_empress": {
+      "emoji": "👁️",
+      "name": "Brood Empress"
+    },
+    "demon_lord": {
+      "emoji": "😈",
+      "name": "Demon Lord"
+    },
+    "king_black_dragon": {
+      "emoji": "🐉",
+      "name": "King Black Dragon"
+    },
+    "kraken": {
+      "emoji": "🦑",
+      "name": "Kraken"
+    },
+    "kurzul": {
+      "emoji": "💀",
+      "name": "Kur’zul"
+    },
+    "last_elder": {
+      "emoji": "🕯️",
+      "name": "The Last Elder"
+    },
+    "obsidian_colossus": {
+      "emoji": "🗿",
+      "name": "Obsidian Colossus"
+    },
+    "sea_serpent": {
+      "emoji": "🐍",
+      "name": "Sea Serpent"
+    },
+    "sol_invictus": {
+      "emoji": "☀️",
+      "name": "Sol Invictus, the Sundered Flame"
+    },
+    "the_hollow_king": {
+      "emoji": "🎃",
+      "name": "The Hollow King"
+    },
+    "the_rime_wyrm": {
+      "emoji": "🐉",
+      "name": "The Rime Wyrm"
+    },
+    "the_thorn_queen": {
+      "emoji": "🌹",
+      "name": "The Thorn Queen"
+    },
+    "the_vault_guardian": {
+      "emoji": "🏆",
+      "name": "The Vault Guardian"
+    },
+    "the_world_ender": {
+      "emoji": "🌋",
+      "name": "The World Ender"
+    },
+    "void_sovereign": {
+      "emoji": "🌑",
+      "name": "The Void Sovereign"
+    }
+  },
+  "enchant_effects": {
+    "accuracy": {
+      "de": "+{value}% Treffergenauigkeit",
+      "en": "+{value}% Accuracy"
+    },
+    "conservation": {
+      "de": "+{value}% Munition gespart",
+      "en": "+{value}% Ammo saved"
+    },
+    "defense": {
+      "de": "+{value}% Verteidigung",
+      "en": "+{value}% Defense"
+    },
+    "efficiency": {
+      "de": "+{value}% Effizienz",
+      "en": "+{value}% Efficiency"
+    },
+    "empowered": {
+      "de": "Ermächtigt: +{value}% auf alle Werte",
+      "en": "Empowered: +{value}% all stats"
+    },
+    "power": {
+      "de": "+{value}% Stärke",
+      "en": "+{value}% Power"
+    },
+    "vitality": {
+      "de": "+{value} max. LP",
+      "en": "+{value} Max HP"
+    },
+    "wisdom": {
+      "de": "+{value}% EP",
+      "en": "+{value}% XP"
+    }
+  },
+  "enchant_qualities": {
+    "faint": {
+      "de": "Schwach",
+      "en": "Faint"
+    },
+    "perfect": {
+      "de": "Perfekt",
+      "en": "Perfect"
+    },
+    "steady": {
+      "de": "Solide",
+      "en": "Steady"
+    },
+    "strong": {
+      "de": "Stark",
+      "en": "Strong"
+    }
+  },
+  "enchant_tiers": {
+    "grand": {
+      "de": "Groß",
+      "en": "Grand"
+    },
+    "greater": {
+      "de": "Erhöht",
+      "en": "Greater"
+    },
+    "legendary": {
+      "de": "Legendär",
+      "en": "Legendary"
+    },
+    "lesser": {
+      "de": "Niedrig",
+      "en": "Lesser"
+    },
+    "minor": {
+      "de": "Gering",
+      "en": "Minor"
+    },
+    "mythic": {
+      "de": "Mythisch",
+      "en": "Mythic"
+    }
+  },
+  "mercenaries": {
+    "bran_the_sellsword": {
+      "combat_style": "melee",
+      "emoji": "⚔️",
+      "name": "Bran the Sellsword",
+      "tier": "cheap"
+    },
+    "dorn_shieldbreaker": {
+      "combat_style": "melee",
+      "emoji": "🛡️",
+      "name": "Dorn Shieldbreaker",
+      "tier": "seasoned"
+    },
+    "fenna_swiftarrow": {
+      "combat_style": "ranged",
+      "emoji": "🏹",
+      "name": "Fenna Swiftarrow",
+      "tier": "seasoned"
+    },
+    "grimjaw_the_colossus": {
+      "combat_style": "melee",
+      "emoji": "👹",
+      "name": "Grimjaw the Colossus",
+      "tier": "elite"
+    },
+    "kael_emberhand": {
+      "combat_style": "magic",
+      "emoji": "🔥",
+      "name": "Kael Emberhand",
+      "tier": "seasoned"
+    },
+    "nix_the_cutpurse": {
+      "combat_style": "melee",
+      "emoji": "🗡️",
+      "name": "Nix the Cutpurse",
+      "tier": "cheap"
+    },
+    "sera_ironsong": {
+      "combat_style": "melee",
+      "emoji": "⚔️",
+      "name": "Sera Ironsong",
+      "tier": "seasoned"
+    },
+    "sylvara_trueshot": {
+      "combat_style": "ranged",
+      "emoji": "🎯",
+      "name": "Sylvara Trueshot",
+      "tier": "elite"
+    },
+    "tam_the_grey": {
+      "combat_style": "magic",
+      "emoji": "🔮",
+      "name": "Tam the Grey",
+      "tier": "cheap"
+    },
+    "thane_dawnbringer": {
+      "combat_style": "melee",
+      "emoji": "🌟",
+      "name": "Thane Dawnbringer",
+      "tier": "elite"
+    },
+    "vex_the_undying": {
+      "combat_style": "magic",
+      "emoji": "💀",
+      "name": "Vex the Undying",
+      "tier": "elite"
+    },
+    "wren_the_stray": {
+      "combat_style": "ranged",
+      "emoji": "🏹",
+      "name": "Wren the Stray",
+      "tier": "cheap"
+    }
+  },
+  "pets": {
+    "abyss_wisp": {
+      "emoji": "🕳️",
+      "name": "Abyss Wisp",
+      "rarity": "rare"
+    },
+    "aether_hatchling": {
+      "emoji": "🥚",
+      "name": "Aether Hatchling",
+      "rarity": "mythic"
+    },
+    "ancient_turtle": {
+      "emoji": "🐢",
+      "name": "Ancient Turtle",
+      "rarity": "epic"
+    },
+    "baby_balrog": {
+      "emoji": "🔥",
+      "name": "Gothic Emberling",
+      "rarity": "epic"
+    },
+    "baby_kraken": {
+      "emoji": "🦑",
+      "name": "Baby Kraken",
+      "rarity": "rare"
+    },
+    "bumblebee": {
+      "emoji": "🐝",
+      "name": "Bumblebee",
+      "rarity": "uncommon"
+    },
+    "cinder_hawk": {
+      "emoji": "🦅",
+      "name": "Cinder Hawk",
+      "rarity": "epic"
+    },
+    "coin_drake": {
+      "emoji": "🪙",
+      "name": "Coin Drake",
+      "rarity": "common"
+    },
+    "deepwater_serpent": {
+      "emoji": "🐍",
+      "name": "Deepwater Serpent",
+      "rarity": "legendary"
+    },
+    "dragon_whelp": {
+      "emoji": "🐉",
+      "name": "Dragon Whelp",
+      "rarity": "rare"
+    },
+    "elder_familiar": {
+      "emoji": "🕯️",
+      "name": "Elder Familiar",
+      "rarity": "legendary"
+    },
+    "ember_moth": {
+      "emoji": "🦋",
+      "name": "Ember Moth",
+      "rarity": "common"
+    },
+    "ent": {
+      "emoji": "🌳",
+      "name": "Ent",
+      "rarity": "common"
+    },
+    "feather_drake": {
+      "emoji": "🪶",
+      "name": "Feather Drake",
+      "rarity": "common"
+    },
+    "forge_imp": {
+      "emoji": "⚒️",
+      "name": "Forge Imp",
+      "rarity": "common"
+    },
+    "frost_wyrmling": {
+      "emoji": "🐲",
+      "name": "Frost Wyrmling",
+      "rarity": "rare"
+    },
+    "gem_golem": {
+      "emoji": "💎",
+      "name": "Gem Golem",
+      "rarity": "common"
+    },
+    "golden_goose": {
+      "emoji": "🪿",
+      "name": "Golden Goose",
+      "rarity": "uncommon"
+    },
+    "graceling_sprite": {
+      "emoji": "🧚",
+      "name": "Graceling Sprite",
+      "rarity": "common"
+    },
+    "grave_sprout": {
+      "emoji": "🌱",
+      "name": "Grave Sprout",
+      "rarity": "uncommon"
+    },
+    "grove_fawn": {
+      "emoji": "🦌",
+      "name": "Grove Fawn",
+      "rarity": "rare"
+    },
+    "herb_wisp": {
+      "emoji": "🌿",
+      "name": "Herb Wisp",
+      "rarity": "common"
+    },
+    "imp_pet": {
+      "emoji": "😈",
+      "name": "Imp Pet",
+      "rarity": "rare"
+    },
+    "juggling_imp": {
+      "emoji": "🤹",
+      "name": "Juggling Imp",
+      "rarity": "uncommon"
+    },
+    "lantern_wisp": {
+      "emoji": "🎃",
+      "name": "Lantern Wisp",
+      "rarity": "rare"
+    },
+    "magma_salamander": {
+      "emoji": "🦎",
+      "name": "Magma Salamander",
+      "rarity": "rare"
+    },
+    "petal_sprite": {
+      "emoji": "🌺",
+      "name": "Petal Sprite",
+      "rarity": "rare"
+    },
+    "rock_golem": {
+      "emoji": "🗿",
+      "name": "Rock Golem",
+      "rarity": "common"
+    },
+    "rune_sprite": {
+      "emoji": "🔮",
+      "name": "Rune Sprite",
+      "rarity": "common"
+    },
+    "shadow_fox": {
+      "emoji": "🦊",
+      "name": "Shadow Fox",
+      "rarity": "common"
+    },
+    "snowhare": {
+      "emoji": "🐇",
+      "name": "Snowhare",
+      "rarity": "uncommon"
+    },
+    "solstice_sprite": {
+      "emoji": "🔥",
+      "name": "Solstice Sprite",
+      "rarity": "rare"
+    },
+    "spellbound_owlet": {
+      "emoji": "🦉",
+      "name": "Spellbound Owlet",
+      "rarity": "common"
+    },
+    "sunbird_chick": {
+      "emoji": "🐤",
+      "name": "Sunbird Chick",
+      "rarity": "uncommon"
+    },
+    "tangleroot": {
+      "emoji": "🌿",
+      "name": "Tangleroot",
+      "rarity": "rare"
+    },
+    "tidal_sprite": {
+      "emoji": "🌊",
+      "name": "Tidal Sprite",
+      "rarity": "rare"
+    },
+    "timber_sprite": {
+      "emoji": "🪵",
+      "name": "Timber Sprite",
+      "rarity": "common"
+    },
+    "tiny_templar": {
+      "emoji": "🐟",
+      "name": "Tiny Templar",
+      "rarity": "common"
+    },
+    "tower_pet": {
+      "emoji": "🗿",
+      "name": "Stone Guardian",
+      "rarity": "uncommon"
+    },
+    "void_wisp": {
+      "emoji": "💫",
+      "name": "Void Wisp",
+      "rarity": "epic"
+    },
+    "warhound": {
+      "emoji": "🐕",
+      "name": "Warhound",
+      "rarity": "rare"
+    }
+  },
+  "raid_bosses": {
+    "brood_empress": {
+      "combat_level_required": 140,
+      "emoji": "👁️",
+      "name": "Brood Empress"
+    },
+    "obsidian_colossus": {
+      "combat_level_required": 130,
+      "emoji": "🗿",
+      "name": "Obsidian Colossus"
+    },
+    "the_world_ender": {
+      "combat_level_required": 150,
+      "emoji": "🌋",
+      "name": "The World Ender"
+    }
+  },
+  "siege_factions": {
+    "ancient_wrath": {
+      "emoji": "🐉",
+      "name": {
+        "de": "Uralter Zorn",
+        "en": "Ancient Wrath"
+      },
+      "threat_min": 46,
+      "warlord": "elder_wyrm"
+    },
+    "bandit_gang": {
+      "emoji": "🗡️",
+      "name": {
+        "de": "Banditenbande",
+        "en": "Bandit Gang"
+      },
+      "threat_min": 11,
+      "warlord": "bandit_king"
+    },
+    "dark_order": {
+      "emoji": "🛡️",
+      "name": {
+        "de": "Der Dunkle Orden",
+        "en": "The Dark Order"
+      },
+      "threat_min": 16,
+      "warlord": "black_knight"
+    },
+    "goblin_raiders": {
+      "emoji": "👺",
+      "name": {
+        "de": "Goblin-Plünderer",
+        "en": "Goblin Raiders"
+      },
+      "threat_min": 1,
+      "warlord": "goblin_warchief"
+    },
+    "infernal_host": {
+      "emoji": "🔥",
+      "name": {
+        "de": "Höllenschar",
+        "en": "Infernal Host"
+      },
+      "threat_min": 31,
+      "warlord": "pit_lord"
+    },
+    "orc_horde": {
+      "emoji": "🪓",
+      "name": {
+        "de": "Orkhorde",
+        "en": "Orc Horde"
+      },
+      "threat_min": 21,
+      "warlord": "orc_warlord"
+    },
+    "restless_dead": {
+      "emoji": "💀",
+      "name": {
+        "de": "Die rastlosen Toten",
+        "en": "The Restless Dead"
+      },
+      "threat_min": 6,
+      "warlord": "bone_marshal"
+    },
+    "void_legion": {
+      "emoji": "🌀",
+      "name": {
+        "de": "Legion der Leere",
+        "en": "Void Legion"
+      },
+      "threat_min": 66,
+      "warlord": "void_herald"
+    }
+  }
+}

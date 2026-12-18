@@ -420,6 +420,63 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(seasonal["market_purchases"][0]["qty"], 2)
         self.assertEqual(seasonal["reward_tiers_claimed"]["sunspire_solstice_2026"], [1, 3])
 
+    def test_v2_3_endgame_systems(self) -> None:
+        data, issues = parse_save_file(Path(__file__).parent / "fixtures" / "save_v2_3.json")
+        self.assertFalse([i for i in issues if i["level"] == "error"])
+
+        enchanting = data["enchanting"]
+        scimitar = next(i for i in enchanting["items"] if i["key"] == "dragon_scimitar")
+        self.assertTrue(scimitar["equipped"])
+        self.assertEqual(scimitar["lines"][0]["quality_key"], "perfect")
+        self.assertEqual(scimitar["lines"][0]["effect_labels"]["en"], "+{value}% Power")
+        self.assertEqual(scimitar["lines"][1]["quality_key"], "steady")
+        self.assertEqual(enchanting["pending"]["line"]["effect"], "defense")
+        self.assertEqual(enchanting["line_count"], 3)
+
+        self.assertEqual(data["gear_presets"][0]["name"], "Raid melee")
+
+        ach = data["achievements"]
+        by_id = {e["id"]: e for e in ach["entries"]}
+        self.assertTrue(by_id["total_50"]["earned"])
+        self.assertFalse(by_id["total_100"]["earned"])
+        self.assertTrue(by_id["cursed"]["hidden"])
+        self.assertTrue(by_id["retired_achievement"]["earned"])
+        self.assertEqual(ach["hidden_earned_count"], 1)
+        self.assertGreater(ach["total_count"], 40)
+        self.assertEqual({s["key"] for s in ach["lifetime_stats"]}, {"deaths", "bones_buried"})
+
+        raids = data["raids"]
+        kills = {b["key"]: b["kills"] for b in raids["bosses"]}
+        self.assertEqual(kills["obsidian_colossus"], 7)
+        self.assertEqual(raids["total_kills"], 9)
+        self.assertEqual(raids["mercenaries"][0]["name"], "Bran the Sellsword")
+
+        siege = data["siege"]
+        self.assertTrue(siege["enabled"])
+        self.assertEqual((siege["wins"], siege["losses"], siege["best_threat"]), (8, 2, 11))
+        self.assertTrue(siege["warband"]["warlord"])
+        self.assertEqual(siege["warband"]["faction_names"]["en"], "The Restless Dead")
+        self.assertFalse(siege["history"][0]["held"])  # newest first
+        self.assertEqual(siege["guard_pet_name"], "Dragon Whelp")
+        logs = next(s for s in siege["loadout"] if s["slot"] == "logs")
+        self.assertEqual(logs["name"], "Yew Log")
+
+        pet = data["pets"][0]
+        self.assertEqual((pet["name"], pet["level"]), ("Dragon Whelp", 99))
+        self.assertEqual(data["pet_arena"]["wins"], 17)
+        self.assertEqual(data["story"]["unread_count"], 1)
+        self.assertEqual(data["character"]["island_name"], "Brightholm")
+        self.assertEqual(data["tower"]["attack_bonus"], 4)
+        self.assertEqual(data["farming_meta"]["hoed_plots"], 3)
+        enchant_skill = next(s for s in data["skills"] if s["key"] == "enchanting")
+        self.assertEqual(enchant_skill["level"], 64)
+
+    def test_unknown_flag_reported_as_info(self) -> None:
+        issues = analyze_save(_save(flags={**_save()["flags"], "brand_new_feature": 1}))
+        unknown = [i for i in issues if i["code"] == "unknown_flag"]
+        self.assertEqual([i["field"] for i in unknown], ["flags.brand_new_feature"])
+        self.assertEqual(unknown[0]["level"], "info")
+
     def test_real_export_if_present(self) -> None:
         path = Path(__file__).parent / ".tmp" / "fantasyidler_save (20).json"
         if not path.is_file():

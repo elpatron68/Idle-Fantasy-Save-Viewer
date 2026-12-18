@@ -120,10 +120,11 @@ Gallery for the [live demo](https://if-viewer.elpatron.me/). Thumbnails below li
 - **Prestige** — talent trees for all skills with purchased nodes, unspent points, auto XP paths, and active bonus summary
 - **Inventory** — text search, category filters, sorting, grouped tables, equipped-item highlighting, quantity sparklines (click to enlarge)
 - **Goals** — item and skill targets in groups (absolute or relative), progress/ETA, completion on import; **one-click goals** from the training advisor
-- **Equipment** — equipped gear by slot and per-style armor loadouts (attack, strength, ranged, magic)
+- **Equipment** — equipped gear by slot, **enchantments** (effect, tier, roll quality, pending roll), **gear presets** and per-style armor loadouts
 - **House** — floor plan grid, rooms, furnishings, storage, editor draft, and saved blueprints
 - **Quests** — story, daily, weekly, and guild quest lists with open/done filters; **reset hour and next reset times** on daily/weekly/guild tabs
-- **Combat** — kills, dungeon runs, last-run stats, expeditions, **combat loadout** (food preset, style presets, boss coins), recent activity, active sessions
+- **Combat** — **raids** (raid boss kills, mercenaries), **town sieges** (threat, record, warband, supplies, history), kills, dungeon runs, last-run stats, expeditions, **combat loadout** (food preset, style presets, boss coins), recent activity, active sessions
+- **Achievements** — all regular and hidden achievements with earned date and lifetime stats
 - **Events** — seasonal bounties/tokens/minigame and carnival cooldowns, **minigame difficulties**, last carnival tab
 - **History** — coins and total level over time, top-skills chart, snapshot comparison (inventory/skill deltas), delete snapshots
 - **Data** — export/import the viewer SQLite database (snapshots, history, goals) or delete the viewer
@@ -308,7 +309,7 @@ Timeline data is derived from stored snapshots (`/api/inventory/timeline`, `/api
 On the **Skills** tab, click a skill row to load **training recommendations** (recipe-based crafting skills):
 
 - Ranks unlocked activities by **XP per minute**, checks materials against your current inventory, and estimates time to the next level
-- Supported skills: smithing, crafting, cooking, fletching, herblore, construction (from vendored game data)
+- Supported skills: smithing, crafting, cooking, fletching, herblore, construction, enchanting (from vendored game data)
 - **Level as goal** — button to create an absolute skill goal for the next level
 - **+ per row** — create a relative item goal (craft count until next level for that activity)
 
@@ -317,6 +318,8 @@ Recipe JSON is synced from the [Idle Fantasy](https://github.com/tristinbaker/Id
 ```bash
 python scripts/sync_game_data.py
 ```
+
+The same run writes `game_data/endgame.json` (achievement names in English/German, enchant labels, mercenaries, raid bosses, siege factions, pets) and `game_data/save_schema.json` (every `PlayerExport`/`PlayerFlags` field from upstream `PlayerModels.kt`). `test_save_schema.py` fails when the game adds a save field the viewer neither parses nor deliberately ignores (`HANDLED_FLAG_KEYS` / `IGNORED_FLAG_KEYS` in `validation.py`); unknown flags in an imported save also show up as import notes. Check a real export with `IF_SAVE_PATH=path/to/fantasyidler_save.json python test_save_schema.py`.
 
 House tile metadata (`game_data/house_tiles.json`) and prestige paths (`game_data/prestige_paths.json`) are vendored separately from the same upstream repo (see `game_data/ATTRIBUTION.md`).
 
@@ -522,6 +525,7 @@ idle-fantasy-viewer/
 ├── advisor.py          # Skill training recommendations
 ├── db.py               # SQLite snapshots, diff, timelines, goals
 ├── test_parser.py      # Smoke tests for save parsing
+├── test_save_schema.py # Save-format drift check against upstream schema
 ├── test_db_goals.py    # Smoke tests for goals/import helpers
 ├── test_advisor.py     # Smoke tests for training advisor
 ├── game_data/          # Vendored JSON (recipes, house_tiles, prestige_paths; see ATTRIBUTION.md)
@@ -599,6 +603,7 @@ After import, errors and warnings appear as a banner in the dashboard; in the CL
 python test_db_goals.py
 python test_advisor.py
 python test_parser.py
+python test_save_schema.py
 ```
 
 Smoke tests for goals/import helpers, skill timeline, snapshot deletion, the training advisor (recipe loading, rankings, item goals from recipes), and save-format parsing (including `sig`, house, prestige, combat loadout, tower, and item categories).

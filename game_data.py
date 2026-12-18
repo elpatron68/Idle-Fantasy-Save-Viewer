@@ -18,6 +18,7 @@ RECIPE_SKILL_MAP: dict[str, str] = {
     "fletching.json": "fletching",
     "herblore.json": "herblore",
     "construction.json": "construction",
+    "enchanting.json": "enchanting",
 }
 
 

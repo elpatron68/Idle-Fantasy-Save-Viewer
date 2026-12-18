@@ -1,0 +1,76 @@
+"""Guards the viewer against save-format drift in the Idle Fantasy app.
+
+game_data/save_schema.json lists every field of PlayerExport and PlayerFlags; it is
+regenerated from upstream PlayerModels.kt by scripts/sync_game_data.py. When the game adds a
+field these tests fail until the viewer parses it (parser.py + HANDLED_FLAG_KEYS) or marks it
+as deliberately ignored (IGNORED_FLAG_KEYS).
+
+Set IF_SAVE_PATH=/path/to/fantasyidler_save.json to also check a real export.
+"""
+
+from __future__ import annotations
+
+import os
+import unittest
+from pathlib import Path
+
+from endgame_data import save_schema
+from parser import parse_save_file
+from validation import (
+    HANDLED_FLAG_KEYS,
+    IGNORED_FLAG_KEYS,
+    KNOWN_FLAG_KEYS,
+    KNOWN_TOP_LEVEL_KEYS,
+)
+
+ROOT = Path(__file__).parent
+PARSER_SOURCES = ("parser.py", "prestige_data.py")
+FIXTURE = ROOT / "fixtures" / "save_v2_3.json"
+
+
+class SaveSchemaTests(unittest.TestCase):
+    def test_schema_is_vendored(self) -> None:
+        schema = save_schema()
+        self.assertTrue(schema.get("flags"), "game_data/save_schema.json missing – run scripts/sync_game_data.py")
+        self.assertTrue(schema.get("top_level"))
+
+    def test_every_upstream_flag_is_handled_or_ignored(self) -> None:
+        missing = sorted(set(save_schema().get("flags", [])) - KNOWN_FLAG_KEYS)
+        self.assertEqual(
+            missing, [],
+            "New PlayerFlags fields upstream – parse them in parser.py and add to "
+            "HANDLED_FLAG_KEYS, or add to IGNORED_FLAG_KEYS in validation.py",
+        )
+
+    def test_every_upstream_top_level_field_is_known(self) -> None:
+        missing = sorted(set(save_schema().get("top_level", [])) - KNOWN_TOP_LEVEL_KEYS)
+        self.assertEqual(missing, [], "New PlayerExport fields upstream – extend KNOWN_TOP_LEVEL_KEYS")
+
+    def test_handled_and_ignored_do_not_overlap(self) -> None:
+        self.assertEqual(sorted(HANDLED_FLAG_KEYS & IGNORED_FLAG_KEYS), [])
+
+    def test_handled_flags_are_really_read_by_the_parser(self) -> None:
+        source = "".join((ROOT / name).read_text(encoding="utf-8") for name in PARSER_SOURCES)
+        unread = sorted(k for k in HANDLED_FLAG_KEYS if f'"{k}"' not in source)
+        self.assertEqual(unread, [], "HANDLED_FLAG_KEYS lists keys the parser never reads")
+
+    def _assert_no_unknown_fields(self, path: Path) -> None:
+        _, issues = parse_save_file(path)
+        self.assertFalse([i for i in issues if i["level"] == "error"])
+        unknown = sorted(
+            i["field"] for i in issues if i["code"] in {"unknown_flag", "unknown_top_level"}
+        )
+        self.assertEqual(unknown, [], f"{path.name} has fields the viewer does not know")
+
+    def test_current_format_fixture_has_no_unknown_fields(self) -> None:
+        self._assert_no_unknown_fields(FIXTURE)
+
+    def test_real_export_has_no_unknown_fields(self) -> None:
+        env_path = os.environ.get("IF_SAVE_PATH", "").strip()
+        if not env_path:
+            self.skipTest("set IF_SAVE_PATH to check a real export")
+        self._assert_no_unknown_fields(Path(env_path))
+
+
+if __name__ == "__main__":
+    unittest.main()
