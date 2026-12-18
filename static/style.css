@@ -1720,3 +1720,28 @@ tr.has-goal td:first-child { font-weight: 600; }
 .prestige-summary-row.active td {
   color: var(--accent);
 }
+
+/* --- v2.3 systems: achievements, enchanting, sieges --- */
+.muted { color: var(--text-muted); font-weight: normal; font-size: 0.85em; }
+.achievement-list { list-style: none; margin: 0; padding: 0; }
+.achievement {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--bg-hover);
+}
+.achievement:last-child { border-bottom: none; }
+.achievement.locked { opacity: 0.45; }
+.achievement-emoji { font-size: 1.3rem; text-align: center; }
+.achievement-text { display: flex; flex-direction: column; }
+.achievement-text small { color: var(--text-muted); }
+.achievement-date { color: var(--text-muted); font-size: 0.8rem; white-space: nowrap; }
+.enchant-line { font-weight: 600; }
+.enchant-meta { color: var(--text-muted); font-size: 0.8rem; margin-left: 0.4rem; }
+.enchant-q-perfect { color: #facc15; }
+.enchant-q-strong { color: var(--success); }
+.enchant-q-faint { color: var(--text-muted); }
+.enchant-pending { padding: 0.5rem 0.75rem; background: var(--bg-hover); border-radius: 6px; }
+.siege-warband { margin: 0.25rem 0 0.75rem; }

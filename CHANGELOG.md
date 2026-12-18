@@ -4,6 +4,25 @@ All notable changes to the Idle Fantasy Save Viewer are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2026-12-18]
+
+Save Viewer update for Idle Fantasy v2.3.x exports.
+
+### Added
+
+- **Achievements tab:** All regular and hidden achievements (names/descriptions in English and German, synced from the game), earned date, filter all/earned/open, lifetime stats.
+- **Enchanting:** Enchantments per item with effect, tier and roll quality, pending roll, gear presets on the Equipment tab; Enchanting recipes for the training advisor.
+- **Raids:** Raid boss kills and hired raid mercenaries (with names) on the Combat tab.
+- **Town sieges:** Threat, record, warlords, incoming warband, supplies loadout, guard pet and recent siege history on the Combat tab.
+- **Pets & story:** Pet names and levels, Pet Arena summary; story chapter, island name and letters on the Quests → Story tab.
+- **Smaller fields:** Tower attack/defense bonus, hoed plots, quest generation times, seasonal bounty reset, race change, pending slayer dungeon.
+- **Save format guard:** `game_data/save_schema.json` (PlayerExport/PlayerFlags fields from upstream `PlayerModels.kt`) plus `test_save_schema.py`; unknown flags in an imported save are listed as import notes. `IF_SAVE_PATH=… python3 test_save_schema.py` checks a real export.
+
+### Changed
+
+- `scripts/sync_game_data.py` also writes `game_data/endgame.json` (achievements, enchant labels, mercenaries, raid bosses, siege factions, pets) and `game_data/save_schema.json`.
+- Sync workflow runs the schema check as its last step, so a new game field turns the job red without blocking the data sync.
+
 ## [2026-09-26]
 
 Save Viewer update for newer Idle Fantasy exports (v1.14.8+ flags), plus CI/deploy fixes and documentation.
