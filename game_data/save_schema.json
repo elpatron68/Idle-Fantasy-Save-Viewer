@@ -225,6 +225,7 @@
     "equipped",
     "exported_at",
     "farmingPatches",
+    "feature_state",
     "flags",
     "inventory",
     "pets",

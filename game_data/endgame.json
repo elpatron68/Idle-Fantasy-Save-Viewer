@@ -1217,6 +1217,76 @@
         "de": "Besessen von der Ältesteninsel",
         "en": "Elder Obsession"
       }
+    },
+    {
+      "desc": {
+        "de": "Defeat an Awakened boss while wearing the item its Core awakens",
+        "en": "Defeat an Awakened boss while wearing the item its Core awakens"
+      },
+      "emoji": "⚖️",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "poetic_justice",
+      "name": {
+        "de": "Poetic Justice",
+        "en": "Poetic Justice"
+      }
+    },
+    {
+      "desc": {
+        "de": "Win an Awakened fight with less than 5% of your HP left",
+        "en": "Win an Awakened fight with less than 5% of your HP left"
+      },
+      "emoji": "🧵",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "by_a_thread",
+      "name": {
+        "de": "By a Thread",
+        "en": "By a Thread"
+      }
+    },
+    {
+      "desc": {
+        "de": "Clear the Hard Bandit Camp losing 120 items or fewer to Cutpurse",
+        "en": "Clear the Hard Bandit Camp losing 120 items or fewer to Cutpurse"
+      },
+      "emoji": "🫥",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "untouchable",
+      "name": {
+        "de": "Untouchable",
+        "en": "Untouchable"
+      }
+    },
+    {
+      "desc": {
+        "de": "Clear the Hard Undead Crypt without letting any enemy rise again",
+        "en": "Clear the Hard Undead Crypt without letting any enemy rise again"
+      },
+      "emoji": "🪦",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "rest_in_pieces",
+      "name": {
+        "de": "Rest in Pieces",
+        "en": "Rest in Pieces"
+      }
+    },
+    {
+      "desc": {
+        "de": "Clear a Hard rung eating 225 food or fewer",
+        "en": "Clear a Hard rung eating 225 food or fewer"
+      },
+      "emoji": "🍽️",
+      "group": "Hidden",
+      "hidden": true,
+      "id": "iron_stomach",
+      "name": {
+        "de": "Iron Stomach",
+        "en": "Iron Stomach"
+      }
     }
   ],
   "bosses": {
@@ -1567,6 +1637,11 @@
       "emoji": "🦎",
       "name": "Magma Salamander",
       "rarity": "rare"
+    },
+    "nullwing": {
+      "emoji": "🐉",
+      "name": "Nullwing",
+      "rarity": "mythic"
     },
     "petal_sprite": {
       "emoji": "🌺",
