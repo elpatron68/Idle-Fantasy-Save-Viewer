@@ -115,15 +115,15 @@ Gallery for the [live demo](https://if-viewer.elpatron.me/). Thumbnails below li
 
 ## Features
 
-- **Overview** — character, KPIs, session queue, slayer, pets, farming (meta), guild reputation & daily meta, monument, tower, workers, titles, town buildings, **heirlooms & mirror sessions**, **Elder Isle**, prayer pity, **in-game backup**, mercenaries, import summary, **in-game UI prefs** (theme, compact numbers, font scale)
+- **Overview** — character, KPIs, session queue, slayer, pets, farming (meta), guild reputation & daily meta, monument, tower, workers, titles, town buildings, **blueprints**, **heirlooms & mirror sessions**, **Elder Isle**, prayer pity, **in-game backup**, mercenaries, import summary, **in-game UI prefs** (theme, compact numbers, font scale)
 - **Skills** — sortable table with level/XP progress, prestige stars, per-skill level sparklines, **training advisor** (XP/min rankings from recipe data), **Elder Isle skills** (separate track when present)
 - **Prestige** — talent trees for all skills with purchased nodes, unspent points, auto XP paths, and active bonus summary
 - **Inventory** — text search, category filters, sorting, grouped tables, equipped-item highlighting, quantity sparklines (click to enlarge)
 - **Goals** — item and skill targets in groups (absolute or relative), progress/ETA, completion on import; **one-click goals** from the training advisor
-- **Equipment** — equipped gear by slot, **enchantments** (effect, tier, roll quality, pending roll), **gear presets** and per-style armor loadouts
+- **Equipment** — equipped gear by slot, **enchantments** (effect, tier, roll quality, pending roll), **tempering & boss gems**, **gear presets** and per-style armor loadouts
 - **House** — floor plan grid, rooms, furnishings, storage, editor draft, and saved blueprints
 - **Quests** — story, daily, weekly, and guild quest lists with open/done filters; **reset hour and next reset times** on daily/weekly/guild tabs
-- **Combat** — **raids** (raid boss kills, mercenaries), **town sieges** (threat, record, warband, supplies, history), kills, dungeon runs, last-run stats, expeditions, **combat loadout** (food preset, style presets, boss coins), recent activity, active sessions
+- **Combat** — **Trials** (Hard Mode ladder, Awakened bosses), **raids** (raid boss kills, mercenaries), **town sieges** (threat, record, warband, supplies, history), kills, dungeon runs, last-run stats, expeditions, **combat loadout** (food preset, style presets, boss coins), recent activity, active sessions
 - **Achievements** — all regular and hidden achievements with earned date and lifetime stats
 - **Events** — seasonal bounties/tokens/minigame and carnival cooldowns, **minigame difficulties**, last carnival tab
 - **History** — coins and total level over time, top-skills chart, snapshot comparison (inventory/skill deltas), delete snapshots
@@ -319,7 +319,7 @@ Recipe JSON is synced from the [Idle Fantasy](https://github.com/tristinbaker/Id
 python scripts/sync_game_data.py
 ```
 
-The same run writes `game_data/endgame.json` (achievement names in English/German, enchant labels, mercenaries, raid bosses, siege factions, pets) and `game_data/save_schema.json` (every `PlayerExport`/`PlayerFlags` field from upstream `PlayerModels.kt`). `test_save_schema.py` fails when the game adds a save field the viewer neither parses nor deliberately ignores (`HANDLED_FLAG_KEYS` / `IGNORED_FLAG_KEYS` in `validation.py`); unknown flags in an imported save also show up as import notes. Check a real export with `IF_SAVE_PATH=path/to/fantasyidler_save.json python test_save_schema.py`.
+The same run writes `game_data/endgame.json` (achievement names in English/German, enchant labels, mercenaries, raid bosses, siege factions, pets) and `game_data/save_schema.json` (every `PlayerExport`/`PlayerFlags` field from upstream `PlayerModels.kt`, plus each `feature_state` key and its fields). `test_save_schema.py` fails when the game adds a save field the viewer neither parses nor deliberately ignores (`HANDLED_FLAG_KEYS` / `IGNORED_FLAG_KEYS` in `validation.py`); unknown flags in an imported save also show up as import notes. Check a real export with `IF_SAVE_PATH=path/to/fantasyidler_save.json python test_save_schema.py`.
 
 House tile metadata (`game_data/house_tiles.json`) and prestige paths (`game_data/prestige_paths.json`) are vendored separately from the same upstream repo (see `game_data/ATTRIBUTION.md`).
 

@@ -89,7 +89,8 @@
     "missing_character_name": "No character name found in save.",
     "invalid_quest_ids": "Quest IDs ({label}) are not a list.",
     "invalid_quest_progress": "Quest progress ({label}) is not an object.",
-    "unknown_flag": "Unknown game flag: \"{field}\" (added by a game update? not shown yet)."
+    "unknown_flag": "Unknown game flag: \"{field}\" (added by a game update? not shown yet).",
+    "unknown_feature": "Unknown game feature data: \"{field}\" (added by a game update? not shown yet)."
   },
   "meta": {
     "export": "Export",
@@ -657,7 +658,8 @@
       "all": "All",
       "earned": "Earned",
       "open": "Open"
-    }
+    },
+    "groups": {}
   },
   "raids": {
     "title": "Raids",
@@ -716,5 +718,40 @@
     "delivered": "Delivered",
     "read": "read",
     "unread": "unread"
+  },
+  "trials": {
+    "title": "Trials",
+    "summary": "{marks}/{rungs} marks · {clears} clears",
+    "dungeon": "Dungeon",
+    "clears": "Clears",
+    "runs": "Runs",
+    "bestKills": "Best kills",
+    "awakened": "Awakened bosses",
+    "crafted": "{item} crafted"
+  },
+  "tempering": {
+    "title": "Tempering",
+    "tier": "Tempered {tier}",
+    "tierCol": "Temper",
+    "gem": "Boss gem"
+  },
+  "blueprints": {
+    "title": "Blueprints",
+    "runs": "Runs",
+    "saved": "Saved blueprints",
+    "player": "you",
+    "worker": "worker {n}",
+    "step": "step {n}/{total} {skill}",
+    "status": {
+      "running": "running",
+      "paused": "paused",
+      "finished": "finished"
+    },
+    "pause": {
+      "level": "level too low",
+      "stock": "out of materials",
+      "location": "wrong location",
+      "unavailable": "unavailable"
+    }
   }
 }

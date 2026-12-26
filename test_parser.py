@@ -471,6 +471,45 @@ class ParserTests(unittest.TestCase):
         enchant_skill = next(s for s in data["skills"] if s["key"] == "enchanting")
         self.assertEqual(enchant_skill["level"], 64)
 
+    def test_v2_4_trials_tempering_blueprints(self) -> None:
+        data, issues = parse_save_file(Path(__file__).parent / "fixtures" / "save_v2_4.json")
+        self.assertFalse([i for i in issues if i["level"] in {"error", "warning"}])
+
+        trials = data["trials"]
+        self.assertTrue(trials["has_data"])
+        farm, imp, goblin = trials["ladder"][:3]
+        self.assertEqual((farm["key"], farm["clears"], farm["mark"]), ("hard_farm", 30, True))
+        self.assertEqual(farm["name"], "Farm")
+        self.assertTrue(imp["unlocked"])
+        self.assertFalse(imp["mark"])
+        self.assertFalse(goblin["unlocked"])
+        self.assertEqual(len(trials["ladder"]), 12)
+        self.assertEqual(trials["marks_earned"], 1)
+
+        scimitar = next(t for t in trials["tempered"] if t["key"] == "dragon_scimitar")
+        self.assertEqual((scimitar["tier"], scimitar["tier_label"], scimitar["bonus_pct"]), (3, "III", 30))
+        self.assertEqual((scimitar["gem"], scimitar["gem_stat"], scimitar["gem_amount"]), ("jade", "attack", 6))
+
+        demon = next(a for a in trials["awakened"] if a["key"] == "awakened_demon_lord")
+        self.assertEqual(demon["kills"], 3)
+        self.assertTrue(demon["item_crafted"])
+
+        bp = data["blueprints"]
+        self.assertEqual(bp["blueprints"][0]["name"], "Oak bows")
+        run = bp["runs"][0]
+        self.assertEqual((run["status"], run["owner_worker"], run["made"], run["target"]), ("paused", 1, 40, 100))
+        self.assertEqual(run["current_step"]["skill"], "fletching")
+
+    def test_unknown_feature_state_reported_as_info(self) -> None:
+        issues = analyze_save(_save(feature_state={"hard_mode": {"clears": {}, "new_thing": 1}, "future": {}}))
+        fields = sorted(i["field"] for i in issues if i["code"] == "unknown_feature")
+        self.assertEqual(fields, ["feature_state.future", "feature_state.hard_mode.new_thing"])
+
+    def test_save_without_feature_state_still_parses(self) -> None:
+        data = normalize_save(_save())
+        self.assertFalse(data["trials"]["has_data"])
+        self.assertFalse(data["blueprints"]["has_data"])
+
     def test_unknown_flag_reported_as_info(self) -> None:
         issues = analyze_save(_save(flags={**_save()["flags"], "brand_new_feature": 1}))
         unknown = [i for i in issues if i["code"] == "unknown_flag"]
