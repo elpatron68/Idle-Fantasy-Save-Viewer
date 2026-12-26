@@ -37,6 +37,15 @@ HIDDEN_CATALOG = f"{KOTLIN_PREFIX}/ui/viewmodel/HiddenAchievementCatalog.kt"
 HIDDEN_CONSTANTS = f"{KOTLIN_PREFIX}/repository/HiddenAchievements.kt"
 STRING_LOCALES = {"en": "values", "de": "values-de"}
 ENCHANT_EFFECTS = ("accuracy", "power", "defense", "vitality", "conservation", "efficiency", "wisdom", "empowered")
+FEATURE_STATE = f"{KOTLIN_PREFIX}/data/model/FeatureState.kt"
+HARD_MODE = f"{KOTLIN_PREFIX}/data/model/HardMode.kt"
+TEMPERING = f"{KOTLIN_PREFIX}/data/model/Tempering.kt"
+# feature_state key -> (source file, @Serializable class holding that feature's state)
+BLUEPRINT = f"{KOTLIN_PREFIX}/data/model/Blueprint.kt"
+FEATURE_CLASSES = {
+    "hard_mode": (HARD_MODE, "HardModeState"),
+    "blueprints": (BLUEPRINT, "BlueprintState"),
+}
 ENCHANT_QUALITIES = ("faint", "steady", "strong", "perfect")
 ENCHANT_TIERS = ("minor", "lesser", "greater", "grand", "mythic", "legendary")
 
@@ -152,40 +161,62 @@ def _localized(strings: dict[str, dict[str, str]], name: str) -> dict[str, str]:
     return out
 
 
+def _class_body(source: str, name: str, filename: str) -> str:
+    match = re.search(rf"data class {name}\((.*?)\n\)", source, re.S)
+    if not match:
+        raise SystemExit(f"{name} not found in {filename}")
+    return match.group(1)
+
+
+def _field_names(body: str) -> list[str]:
+    names = []
+    for line in body.splitlines():
+        line = line.strip()
+        if line.startswith(("/*", "*", "//")):
+            continue
+        match = re.match(r'(?:@SerialName\("([^"]+)"\)\s*)?val\s+(\w+)\s*:', line)
+        if match:
+            names.append(match.group(1) or match.group(2))
+    return sorted(set(names))
+
+
 def save_schema_from_models(source: str) -> dict[str, list[str]]:
     """Serialized field names of PlayerExport (top level) and PlayerFlags from PlayerModels.kt."""
-
-    def class_body(name: str) -> str:
-        match = re.search(rf"data class {name}\((.*?)\n\)", source, re.S)
-        if not match:
-            raise SystemExit(f"{name} not found in PlayerModels.kt")
-        return match.group(1)
-
-    def field_names(body: str) -> list[str]:
-        names = []
-        for line in body.splitlines():
-            line = line.strip()
-            if line.startswith(("/*", "*", "//")):
-                continue
-            match = re.match(r'(?:@SerialName\("([^"]+)"\)\s*)?val\s+(\w+)\s*:', line)
-            if match:
-                names.append(match.group(1) or match.group(2))
-        return sorted(set(names))
-
     return {
-        "top_level": field_names(class_body("PlayerExport")),
-        "flags": field_names(class_body("PlayerFlags")),
+        "top_level": _field_names(_class_body(source, "PlayerExport", "PlayerModels.kt")),
+        "flags": _field_names(_class_body(source, "PlayerFlags", "PlayerModels.kt")),
     }
+
+
+def feature_schema(feature_keys_src: str) -> dict[str, list[str]]:
+    """feature_state keys (FeatureKeys in FeatureState.kt) -> serialized fields of their class.
+
+    A key without an entry in FEATURE_CLASSES maps to an empty list, so a new feature still
+    shows up in the schema and fails test_save_schema.py until the viewer learns it.
+    """
+    body = re.search(r"object FeatureKeys\s*\{(.*?)\n\}", feature_keys_src, re.S)
+    if not body:
+        raise SystemExit("FeatureKeys not found in FeatureState.kt")
+    result: dict[str, list[str]] = {}
+    for key in re.findall(r'const val \w+\s*=\s*"([^"]+)"', body.group(1)):
+        if key in FEATURE_CLASSES:
+            path, class_name = FEATURE_CLASSES[key]
+            result[key] = _field_names(_class_body(_fetch_text(path), class_name, path))
+        else:
+            result[key] = []
+    return result
 
 
 def achievements_from_sources(
     rules_src: str, catalog_src: str, constants_src: str, strings: dict[str, dict[str, str]],
 ) -> list[dict[str, object]]:
     result: list[dict[str, object]] = []
-    for ach_id, group, name_res, desc_res, emoji in re.findall(
-        r'def\(\s*"(\w+)",\s*"([^"]+)",\s*R\.string\.(\w+),\s*R\.string\.(\w+),\s*"([^"]+)"',
+    rule_constants = dict(re.findall(r'const val (\w+)\s*=\s*"([^"]+)"', rules_src))
+    for ach_id, group_literal, group_const, name_res, desc_res, emoji in re.findall(
+        r'def\(\s*"(\w+)",\s*(?:"([^"]+)"|(\w+)),\s*R\.string\.(\w+),\s*R\.string\.(\w+),\s*"([^"]+)"',
         rules_src,
     ):
+        group = group_literal or rule_constants.get(group_const, group_const)
         result.append({
             "id": ach_id, "group": group, "emoji": emoji, "hidden": False,
             "name": _localized(strings, name_res), "desc": _localized(strings, desc_res),
@@ -216,8 +247,10 @@ def build_endgame(strings: dict[str, dict[str, str]]) -> dict[str, object]:
     achievements = achievements_from_sources(
         _fetch_text(ACHIEVEMENT_RULES), _fetch_text(HIDDEN_CATALOG), _fetch_text(HIDDEN_CONSTANTS), strings,
     )
+    trials = build_trials(strings)
     return {
         "achievements": achievements,
+        "trials": trials,
         "enchant_effects": {k: _localized(strings, f"enchant_effect_{k}") for k in ENCHANT_EFFECTS},
         "enchant_tiers": {k: _localized(strings, f"enchant_tier_{k}") for k in ENCHANT_TIERS},
         "enchant_qualities": {k: _localized(strings, f"enchant_quality_{k}") for k in ENCHANT_QUALITIES},
@@ -250,6 +283,61 @@ def build_endgame(strings: dict[str, dict[str, str]]) -> dict[str, object]:
             str(key): {"name": p.get("display_name"), "emoji": p.get("emoji"), "rarity": p.get("rarity")}
             for key, p in pets.items() if isinstance(p, dict)
         },
+    }
+
+
+def build_trials(strings: dict[str, dict[str, str]]) -> dict[str, object]:
+    """Hard Mode (Trials) ladder, Awakened bosses and Tempering constants."""
+    hard_src = _fetch_text(HARD_MODE)
+    temper_src = _fetch_text(TEMPERING)
+    ladder_match = re.search(r"val LADDER: List<String> = listOf\((.*?)\)", hard_src, re.S)
+    if not ladder_match:
+        raise SystemExit("HardMode.LADDER not found")
+    ladder = []
+    for rung, key in enumerate(re.findall(r'"(\w+)"', ladder_match.group(1)), start=1):
+        base = key.removeprefix("hard_")
+        hard = _fetch_json(f"{ASSETS_PREFIX}/dungeons_hard/{key}.json")
+        try:
+            base_data = _fetch_json(f"{ASSETS_PREFIX}/dungeons/{base}.json")
+        except SystemExit:
+            base_data = {}
+        name = base_data.get("display_name") if isinstance(base_data, dict) else None
+        ladder.append({
+            "key": key,
+            "rung": rung,
+            "name": name or base.replace("_", " ").title(),
+            "clear_kills": hard.get("clear_kills") if isinstance(hard, dict) else None,
+            "recommended_level": hard.get("recommended_level") if isinstance(hard, dict) else None,
+        })
+    awakened_data = _fetch_json(f"{ASSETS_PREFIX}/raid_bosses_awakened.json")
+    awakened = []
+    for boss_key, awakened_key, effigy, core, gem, base_item, awakened_item in re.findall(
+        r'AwakenedBoss\("(\w+)",\s*"(\w+)",\s*"(\w+)",\s*"(\w+)",\s*"(\w+)",\s*"(\w+)",\s*"(\w+)"\)',
+        hard_src,
+    ):
+        meta = awakened_data.get(awakened_key, {}) if isinstance(awakened_data, dict) else {}
+        awakened.append({
+            "key": awakened_key, "boss": boss_key, "name": meta.get("display_name"),
+            "emoji": meta.get("emoji"), "gem": gem, "awakened_item": awakened_item,
+        })
+
+    def const_int(src: str, name: str, default: int) -> int:
+        match = re.search(rf"const val {name}\s*=\s*(\d+)", src)
+        return int(match.group(1)) if match else default
+
+    stones = re.search(r"val STONES: List<String> = listOf\((.*?)\)", temper_src, re.S)
+    return {
+        "ladder": ladder,
+        "mark_clears": const_int(hard_src, "MARK_CLEARS", 30),
+        "awakened": awakened,
+        "gems": {
+            gem: {"stat": stat, "amount": int(amount)}
+            for gem, stat, amount in re.findall(r'BossGem\("(\w+)",\s*"(\w+)",\s*(\d+)\)', hard_src)
+        },
+        "temper_max_tier": const_int(temper_src, "MAX_TIER", 3),
+        "temper_pct_per_tier": const_int(temper_src, "PCT_PER_TIER", 10),
+        "temper_stones": re.findall(r'"(\w+)"', stones.group(1)) if stones else [],
+        "title": _localized(strings, "trials_title"),
     }
 
 
@@ -298,6 +386,7 @@ def main() -> None:
     print(f"  endgame.json ({len(endgame['achievements'])} achievements)")
 
     schema = save_schema_from_models(_fetch_text(PLAYER_MODELS))
+    schema["features"] = feature_schema(_fetch_text(FEATURE_STATE))
     _write_json(SCHEMA_PATH, schema)
     print(f"  save_schema.json ({len(schema['flags'])} flag keys)")
 

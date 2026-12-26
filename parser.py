@@ -1308,10 +1308,202 @@ def _normalize_story(flags: dict[str, Any], issues: list[Issue]) -> dict[str, An
     }
 
 
+TEMPER_ROMAN = ("", "I", "II", "III", "IV", "V")
+
+
+def _int_map(raw: Any, field: str, issues: list[Issue]) -> dict[str, int]:
+    return {
+        str(k): _safe_int(v, f"{field}.{k}", issues)
+        for k, v in _ensure_dict(raw, field, issues).items()
+    }
+
+
+def _feature(raw: dict[str, Any], key: str, issues: list[Issue]) -> dict[str, Any]:
+    features = raw.get("feature_state")
+    if features is None or features == "":
+        return {}
+    if not isinstance(features, dict):
+        issues.append(issue(
+            "warning", "coerced_empty_dict",
+            'Field "feature_state" is not an object – treated as empty.',
+            field="feature_state",
+            params={"field": "feature_state"},
+        ))
+        return {}
+    return _ensure_dict(features.get(key), f"feature_state.{key}", issues)
+
+
+def _normalize_trials(
+    raw: dict[str, Any],
+    enemy_kills: dict[str, Any],
+    equipped_values: set[str],
+    issues: list[Issue],
+) -> dict[str, Any]:
+    """Hard Mode (Trials) ladder, Tempering, boss gems and Awakened bosses (app v2.4+)."""
+    hard = _feature(raw, "hard_mode", issues)
+    meta = endgame_data.trials()
+    clears = _int_map(hard.get("clears"), "feature_state.hard_mode.clears", issues)
+    runs = _int_map(hard.get("runs"), "feature_state.hard_mode.runs", issues)
+    best = _int_map(hard.get("best_kills"), "feature_state.hard_mode.best_kills", issues)
+    marks = set(_as_str_list(hard.get("marks"), "feature_state.hard_mode.marks", issues))
+    mark_clears = int(meta.get("mark_clears") or 30)
+
+    ladder_meta = [r for r in meta.get("ladder") or [] if isinstance(r, dict) and r.get("key")]
+    known_keys = [r["key"] for r in ladder_meta]
+    extra_keys = sorted((set(clears) | set(runs) | set(best) | marks) - set(known_keys))
+    ladder = []
+    previous_marked = True
+    for idx, key in enumerate(known_keys + extra_keys):
+        info = ladder_meta[idx] if idx < len(ladder_meta) else {}
+        marked = key in marks
+        ladder.append({
+            "key": key,
+            "rung": info.get("rung") or idx + 1,
+            "name": info.get("name") or format_key(key.removeprefix("hard_")),
+            "clear_kills": info.get("clear_kills"),
+            "recommended_level": info.get("recommended_level"),
+            "clears": clears.get(key, 0),
+            "runs": runs.get(key, 0),
+            "best_kills": best.get(key, 0),
+            "mark": marked,
+            "unlocked": idx == 0 or previous_marked or key in clears or key in runs,
+        })
+        previous_marked = marked
+
+    gems_meta = meta.get("gems") or {}
+    tempers = _int_map(hard.get("tempers"), "feature_state.hard_mode.tempers", issues)
+    sockets = {
+        str(k): str(v)
+        for k, v in _ensure_dict(hard.get("sockets"), "feature_state.hard_mode.sockets", issues).items()
+        if v
+    }
+    pct = int(meta.get("temper_pct_per_tier") or 10)
+    tempered = []
+    for item_key in sorted(set(tempers) | set(sockets)):
+        tier = tempers.get(item_key, 0)
+        gem = sockets.get(item_key)
+        gem_meta = gems_meta.get(gem) or {} if gem else {}
+        tempered.append({
+            "key": item_key,
+            "name": format_item_name(item_key),
+            "equipped": item_key in equipped_values,
+            "tier": tier,
+            "tier_label": TEMPER_ROMAN[tier] if 0 <= tier < len(TEMPER_ROMAN) else str(tier),
+            "bonus_pct": tier * pct,
+            "gem": gem,
+            "gem_name": format_item_name(gem) if gem else None,
+            "gem_stat": gem_meta.get("stat"),
+            "gem_stat_name": format_key(str(gem_meta["stat"])) if gem_meta.get("stat") else None,
+            "gem_amount": gem_meta.get("amount"),
+        })
+
+    crafted = set(_as_str_list(hard.get("awakened"), "feature_state.hard_mode.awakened", issues))
+    awakened = []
+    for boss in meta.get("awakened") or []:
+        if not isinstance(boss, dict) or not boss.get("key"):
+            continue
+        item = str(boss.get("awakened_item") or "")
+        awakened.append({
+            "key": boss["key"],
+            "name": boss.get("name") or format_key(boss["key"]),
+            "emoji": boss.get("emoji") or "",
+            "kills": _safe_int(enemy_kills.get(boss["key"]), f"flags.enemy_kills.{boss['key']}", issues),
+            "item": item or None,
+            "item_name": format_item_name(item) if item else None,
+            "item_crafted": item in crafted,
+        })
+    for item in sorted(crafted - {a["item"] for a in awakened}):
+        awakened.append({
+            "key": item, "name": format_item_name(item), "emoji": "", "kills": 0,
+            "item": item, "item_name": format_item_name(item), "item_crafted": True,
+        })
+
+    return {
+        "title_labels": meta.get("title") or {},
+        "mark_clears": mark_clears,
+        "ladder": ladder,
+        "marks_earned": len(marks),
+        "total_clears": sum(clears.values()),
+        "temper_max_tier": int(meta.get("temper_max_tier") or 3),
+        "tempered": tempered,
+        "awakened": awakened,
+        "has_data": bool(clears or runs or marks or tempers or sockets or crafted)
+        or any(a["kills"] for a in awakened),
+    }
+
+
+def _normalize_blueprints(raw: dict[str, Any], issues: list[Issue]) -> dict[str, Any]:
+    """Saved production chains and their runs (feature_state.blueprints, app v2.4.2+)."""
+    state = _feature(raw, "blueprints", issues)
+
+    def steps_of(entries: Any, field: str) -> list[dict[str, Any]]:
+        result = []
+        for entry in _ensure_list(entries, field, issues):
+            if not isinstance(entry, dict):
+                continue
+            skill = str(entry.get("skill") or "")
+            activity = str(entry.get("activity_key") or "")
+            result.append({
+                "skill": skill,
+                "skill_name": format_key(skill),
+                "activity_key": activity,
+                "activity_name": format_item_name(activity),
+            })
+        return result
+
+    blueprints = []
+    for idx, bp in enumerate(_ensure_list(state.get("blueprints"), "feature_state.blueprints.blueprints", issues)):
+        if not isinstance(bp, dict):
+            continue
+        blueprints.append({
+            "id": str(bp.get("id") or idx),
+            "name": str(bp.get("name") or f"#{idx + 1}"),
+            "steps": steps_of(bp.get("steps"), f"feature_state.blueprints.blueprints[{idx}].steps"),
+            "from_stock": [
+                {"key": k, "name": format_item_name(k)}
+                for k in _as_str_list(bp.get("from_stock"), f"feature_state.blueprints.blueprints[{idx}].from_stock", issues)
+            ],
+        })
+
+    runs = []
+    for run_id, run in _ensure_dict(state.get("runs"), "feature_state.blueprints.runs", issues).items():
+        if not isinstance(run, dict):
+            continue
+        field = f"feature_state.blueprints.runs.{run_id}"
+        steps = steps_of(run.get("steps"), f"{field}.steps")
+        produced = [_safe_int(v, f"{field}.produced", issues) for v in _ensure_list(run.get("produced"), f"{field}.produced", issues)]
+        step_index = _safe_int(run.get("step_index"), f"{field}.step_index", issues)
+        owner = str(run.get("owner") or "")
+        pause_detail = run.get("pause_detail")
+        runs.append({
+            "id": str(run_id),
+            "name": str(run.get("name") or run_id),
+            "owner": owner,
+            "owner_worker": int(owner.removeprefix("worker_")) if owner.startswith("worker_") and owner[7:].isdigit() else None,
+            "status": str(run.get("status") or "running"),
+            "pause_reason": run.get("pause_reason"),
+            "pause_detail": format_key(str(pause_detail)) if pause_detail else None,
+            "target": _safe_int(run.get("target"), f"{field}.target", issues),
+            "made": produced[-1] if produced and len(produced) == len(steps) else 0,
+            "step_index": step_index,
+            "step_count": len(steps),
+            "current_step": steps[step_index] if 0 <= step_index < len(steps) else None,
+            "use_stock": bool(run.get("use_stock")),
+            "is_elder": bool(run.get("is_elder")),
+        })
+    order = {"running": 0, "paused": 1, "finished": 2}
+    runs.sort(key=lambda r: (order.get(r["status"], 3), r["name"]))
+    return {
+        "blueprints": blueprints,
+        "runs": runs,
+        "has_data": bool(blueprints or runs),
+    }
+
+
 KNOWN_EXPORT_KEYS = frozenset({
     "skillLevels", "skillXp", "inventory", "equipped", "flags",
     "pets", "coins", "questProgress", "farmingPatches", "sessions",
-    "exported_at", "sig",
+    "exported_at", "sig", "feature_state",
 })
 
 
@@ -1577,6 +1769,8 @@ def normalize_save(
     siege = _normalize_siege(flags, issues)
     pet_arena = _normalize_pet_arena(flags, issues)
     story = _normalize_story(flags, issues)
+    trials = _normalize_trials(raw, enemy_kills, equipped_values, issues)
+    blueprints = _normalize_blueprints(raw, issues)
     seen_item_count = len(_as_str_list(flags.get("seen_item_keys"), "flags.seen_item_keys", issues))
     bulk_sell_receipts = _normalize_bulk_sell_receipts(flags.get("bulk_sell_receipts"), issues)
     recent_sessions = _ensure_list(flags.get("recent_sessions"), "flags.recent_sessions", issues)
@@ -1840,6 +2034,8 @@ def normalize_save(
         "siege": siege,
         "pet_arena": pet_arena,
         "story": story,
+        "trials": trials,
+        "blueprints": blueprints,
         "bulk_sell_receipts": bulk_sell_receipts,
         "game_backup": game_backup,
         "preferences": ui_preferences,

@@ -1,4 +1,19 @@
 {
+  "features": {
+    "blueprints": [
+      "blueprints",
+      "runs"
+    ],
+    "hard_mode": [
+      "awakened",
+      "best_kills",
+      "clears",
+      "marks",
+      "runs",
+      "sockets",
+      "tempers"
+    ]
+  },
   "flags": [
     "active_blessing_expires_at",
     "active_blessing_key",

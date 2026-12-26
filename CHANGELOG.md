@@ -4,6 +4,22 @@ All notable changes to the Idle Fantasy Save Viewer are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2026-12-26]
+
+Save Viewer update for Idle Fantasy v2.4.x exports.
+
+### Added
+
+- **`feature_state` support:** v2.4 stores new player state in a top-level `feature_state` object instead of `flags`; the viewer now reads it.
+- **Trials (Hard Mode):** 12-rung ladder with clears toward the Conqueror's Mark, runs, best kills, locked rungs; Awakened boss kills and crafted Awakened items (Combat tab).
+- **Tempering:** Tempered tier (+% bonus) and socketed boss gem per item (Equipment tab).
+- **Blueprints (v2.4.2):** Saved production chains and running/paused runs with progress (Overview).
+- Save-format guard now also covers `feature_state` (feature keys and their fields from upstream `FeatureState.kt`); unknown feature data is listed as an import note.
+
+### Fixed
+
+- Achievement sync missed achievements whose group is a Kotlin constant (the 8 new Trials achievements).
+
 ## [2026-12-18]
 
 Save Viewer update for Idle Fantasy v2.3.x exports.

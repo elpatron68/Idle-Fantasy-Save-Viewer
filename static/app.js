@@ -703,6 +703,7 @@ function renderOverview(d) {
         <h3>${esc(t("overview.town"))}</h3>
         <ul class="list-compact">${townHtml || `<li><span>${esc(t("empty.none"))}</span></li>`}</ul>
       </div>
+      ${renderBlueprintsCard(d.blueprints)}
       ${(d.mercenaries || []).length ? `<div class="card">
         <h3>${esc(t("overview.mercenaries"))}</h3>
         <ul class="list-compact">${mercenariesHtml}</ul>
@@ -2635,6 +2636,72 @@ function renderStoryCard(story) {
     </div>`;
 }
 
+function renderTrialsCard(trials) {
+  if (!trials?.has_data) return "";
+  const title = loc(trials.title_labels, t("trials.title"));
+  const rows = (trials.ladder || []).map((r) => `
+    <tr class="${r.unlocked ? "" : "trials-locked"}">
+      <td>${r.rung}</td>
+      <td>${esc(r.name)}${r.mark ? " 🏅" : ""}${r.unlocked ? "" : " 🔒"}</td>
+      <td>${fmt(r.clears)} / ${fmt(trials.mark_clears)}</td>
+      <td>${fmt(r.runs)}</td>
+      <td>${fmt(r.best_kills)}${r.clear_kills ? ` <small class="muted">/ ${fmt(r.clear_kills)}</small>` : ""}</td>
+    </tr>`).join("");
+  const awakened = (trials.awakened || []).map((a) =>
+    `<li><span>${esc(a.emoji)} ${esc(a.name)}${a.item_crafted ? ` <small class="muted">· ${esc(t("trials.crafted", { item: a.item_name }))}</small>` : ""}</span><span>${fmt(a.kills)}</span></li>`
+  ).join("");
+  return `
+    <div class="card">
+      <h3>${esc(title)} <span class="muted">${esc(t("trials.summary", { marks: trials.marks_earned, rungs: (trials.ladder || []).length, clears: fmt(trials.total_clears) }))}</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>${esc(t("trials.dungeon"))}</th><th>${esc(t("trials.clears"))}</th><th>${esc(t("trials.runs"))}</th><th>${esc(t("trials.bestKills"))}</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      <h4>${esc(t("trials.awakened"))}</h4>
+      <ul class="list-compact">${awakened || `<li>${esc(t("empty.none"))}</li>`}</ul>
+    </div>`;
+}
+
+function renderTemperingCard(trials) {
+  const items = trials?.tempered || [];
+  if (!items.length) return "";
+  const rows = items.map((it) => `
+    <tr>
+      <td>${esc(it.name)}${it.equipped ? ` <span class="badge">${esc(t("enchanting.equipped"))}</span>` : ""}</td>
+      <td>${it.tier ? `<span class="temper-tier${it.tier >= trials.temper_max_tier ? " temper-max" : ""}">${esc(t("tempering.tier", { tier: it.tier_label }))}</span> <small class="muted">+${it.bonus_pct}%</small>` : "—"}</td>
+      <td>${it.gem ? `${esc(it.gem_name)}${it.gem_amount ? ` <small class="muted">+${it.gem_amount} ${esc(it.gem_stat_name || "")}</small>` : ""}` : "—"}</td>
+    </tr>`).join("");
+  return `
+    <div class="card">
+      <h3>${esc(t("tempering.title"))} <span class="muted">(${items.length})</span></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>${esc(t("enchanting.item"))}</th><th>${esc(t("tempering.tierCol"))}</th><th>${esc(t("tempering.gem"))}</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+    </div>`;
+}
+
+function renderBlueprintsCard(bp) {
+  if (!bp?.has_data) return "";
+  const runs = (bp.runs || []).map((r) => {
+    const who = r.owner_worker ? t("blueprints.worker", { n: r.owner_worker }) : t("blueprints.player");
+    const step = r.current_step ? ` · ${t("blueprints.step", { n: r.step_index + 1, total: r.step_count, skill: r.current_step.skill_name })}` : "";
+    const pause = r.status === "paused" && r.pause_reason
+      ? ` · ${t(`blueprints.pause.${r.pause_reason}`)}${r.pause_detail ? ` (${r.pause_detail})` : ""}` : "";
+    return `<li><span>${esc(r.name)} <small class="muted">${esc(who)}${esc(step)}${esc(pause)}</small></span><span>${fmt(r.made)} / ${fmt(r.target)} · ${esc(t(`blueprints.status.${r.status}`))}</span></li>`;
+  }).join("");
+  const saved = (bp.blueprints || []).map((b) =>
+    `<li><span>${esc(b.name)}</span><span>${b.steps.map((s) => esc(s.activity_name)).join(" → ")}</span></li>`
+  ).join("");
+  return `
+    <div class="card">
+      <h3>${esc(t("blueprints.title"))}</h3>
+      ${runs ? `<h4>${esc(t("blueprints.runs"))}</h4><ul class="list-compact">${runs}</ul>` : ""}
+      <h4>${esc(t("blueprints.saved"))}</h4>
+      <ul class="list-compact">${saved || `<li>${esc(t("empty.none"))}</li>`}</ul>
+    </div>`;
+}
+
 function renderEquipment(d) {
   const loadouts = (d.loadouts || []).map((loadout) => `
     <div class="card">
@@ -2660,6 +2727,7 @@ function renderEquipment(d) {
       </div>
     </div>
     ${renderEnchantingCard(d.enchanting)}
+    ${renderTemperingCard(d.trials)}
     ${renderGearPresetsCard(d.gear_presets)}
     ${loadouts}`;
 }
@@ -3188,6 +3256,7 @@ function renderCombat(d) {
   const none = `<li>${esc(t("empty.none"))}</li>`;
   document.getElementById("tab-combat").innerHTML = `
     <div class="grid-2">
+      ${renderTrialsCard(d.trials)}
       ${renderRaidsCard(d.raids)}
       ${renderSiegeCard(d.siege)}
       ${renderCombatLoadoutHtml(d.combat?.loadout)}

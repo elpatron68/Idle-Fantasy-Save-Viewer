@@ -1745,3 +1745,8 @@ tr.has-goal td:first-child { font-weight: 600; }
 .enchant-q-faint { color: var(--text-muted); }
 .enchant-pending { padding: 0.5rem 0.75rem; background: var(--bg-hover); border-radius: 6px; }
 .siege-warband { margin: 0.25rem 0 0.75rem; }
+
+/* --- v2.4: Trials, Tempering --- */
+.trials-locked { opacity: 0.45; }
+.temper-tier { font-weight: 600; }
+.temper-max { color: #facc15; }

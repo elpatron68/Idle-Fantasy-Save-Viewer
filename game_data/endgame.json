@@ -800,6 +800,118 @@
     },
     {
       "desc": {
+        "de": "Erhalte ein Eroberermal in den Prüfungen.",
+        "en": "Earn a Conqueror's Mark in the Trials"
+      },
+      "emoji": "🏅",
+      "group": "Trials",
+      "hidden": false,
+      "id": "trials_first_mark",
+      "name": {
+        "de": "Erstes Mal",
+        "en": "First Mark"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erhalte alle 12 Eroberermale.",
+        "en": "Earn all 12 Conqueror's Marks"
+      },
+      "emoji": "🏆",
+      "group": "Trials",
+      "hidden": false,
+      "id": "trials_unbroken",
+      "name": {
+        "de": "Ungebrochen",
+        "en": "Unbroken"
+      }
+    },
+    {
+      "desc": {
+        "de": "Härte ein Ausrüstungsteil auf Stufe III.",
+        "en": "Temper a piece of gear to Tempered III"
+      },
+      "emoji": "⚒️",
+      "group": "Trials",
+      "hidden": false,
+      "id": "trials_tempered",
+      "name": {
+        "de": "Gehärteter Stahl",
+        "en": "Tempered Steel"
+      }
+    },
+    {
+      "desc": {
+        "de": "Besitze 12 Ausrüstungsteile auf Härtestufe III.",
+        "en": "Have 12 pieces of gear at Tempered III"
+      },
+      "emoji": "🔨",
+      "group": "Trials",
+      "hidden": false,
+      "id": "trials_forged_anew",
+      "name": {
+        "de": "Neu geschmiedet",
+        "en": "Forged Anew"
+      }
+    },
+    {
+      "desc": {
+        "de": "Erwecke einen Gegenstand mit einem Bosskern.",
+        "en": "Awaken an item with a boss Core"
+      },
+      "emoji": "🌅",
+      "group": "Trials",
+      "hidden": false,
+      "id": "trials_awakened",
+      "name": {
+        "de": "Erweckt",
+        "en": "Awakened"
+      }
+    },
+    {
+      "desc": {
+        "de": "Besiege alle sechs erweckten Bosse.",
+        "en": "Defeat all six Awakened bosses"
+      },
+      "emoji": "👑",
+      "group": "Trials",
+      "hidden": false,
+      "id": "trials_awakened_godslayer",
+      "name": {
+        "de": "Götterschlächter der Erweckten",
+        "en": "Awakened Godslayer"
+      }
+    },
+    {
+      "desc": {
+        "de": "Besiege den erweckten Gebieter der Leere.",
+        "en": "Defeat the Awakened Void Sovereign"
+      },
+      "emoji": "🌌",
+      "group": "Trials",
+      "hidden": false,
+      "id": "trials_voidbreaker",
+      "name": {
+        "de": "Bezwinger der Leere",
+        "en": "Voidbreaker"
+      }
+    },
+    {
+      "desc": {
+        "de": "Fülle 12 Edelsteinsockel.",
+        "en": "Fill 12 gem sockets"
+      },
+      "emoji": "💎",
+      "group": "Trials",
+      "hidden": false,
+      "id": "trials_set_in_stone",
+      "name": {
+        "de": "In Stein gemeißelt",
+        "en": "Set in Stone"
+      }
+    },
+    {
+      "desc": {
         "de": "Erreiche bei deinen Tagesquests eine Zwergen-Chance von 1/1",
         "en": "Reach 1/1 Dwarven odds on your daily quests"
       },
@@ -1220,7 +1332,7 @@
     },
     {
       "desc": {
-        "de": "Defeat an Awakened boss while wearing the item its Core awakens",
+        "de": "Besiege einen erweckten Boss, während du den Gegenstand trägst, den sein Kern erweckt.",
         "en": "Defeat an Awakened boss while wearing the item its Core awakens"
       },
       "emoji": "⚖️",
@@ -1228,13 +1340,13 @@
       "hidden": true,
       "id": "poetic_justice",
       "name": {
-        "de": "Poetic Justice",
+        "de": "Poetische Gerechtigkeit",
         "en": "Poetic Justice"
       }
     },
     {
       "desc": {
-        "de": "Win an Awakened fight with less than 5% of your HP left",
+        "de": "Gewinne einen Kampf gegen einen erweckten Boss mit weniger als 5% deiner LP.",
         "en": "Win an Awakened fight with less than 5% of your HP left"
       },
       "emoji": "🧵",
@@ -1242,13 +1354,13 @@
       "hidden": true,
       "id": "by_a_thread",
       "name": {
-        "de": "By a Thread",
+        "de": "Am seidenen Faden",
         "en": "By a Thread"
       }
     },
     {
       "desc": {
-        "de": "Clear the Hard Bandit Camp losing 120 items or fewer to Cutpurse",
+        "de": "Bestehe das schwere Banditenlager und verliere höchstens 120 Gegenstände durch Taschendiebstahl.",
         "en": "Clear the Hard Bandit Camp losing 120 items or fewer to Cutpurse"
       },
       "emoji": "🫥",
@@ -1256,13 +1368,13 @@
       "hidden": true,
       "id": "untouchable",
       "name": {
-        "de": "Untouchable",
+        "de": "Unantastbar",
         "en": "Untouchable"
       }
     },
     {
       "desc": {
-        "de": "Clear the Hard Undead Crypt without letting any enemy rise again",
+        "de": "Bestehe die schwere Gruft der Untoten, ohne dass ein Gegner erneut aufersteht.",
         "en": "Clear the Hard Undead Crypt without letting any enemy rise again"
       },
       "emoji": "🪦",
@@ -1270,13 +1382,13 @@
       "hidden": true,
       "id": "rest_in_pieces",
       "name": {
-        "de": "Rest in Pieces",
+        "de": "Ruhe in Einzelteilen",
         "en": "Rest in Pieces"
       }
     },
     {
       "desc": {
-        "de": "Clear a Hard rung eating 225 food or fewer",
+        "de": "Bestehe eine schwere Prüfungsstufe und iss dabei höchstens 225 Nahrungseinheiten.",
         "en": "Clear a Hard rung eating 225 food or fewer"
       },
       "emoji": "🍽️",
@@ -1284,7 +1396,7 @@
       "hidden": true,
       "id": "iron_stomach",
       "name": {
-        "de": "Iron Stomach",
+        "de": "Eiserner Magen",
         "en": "Iron Stomach"
       }
     }
@@ -1808,6 +1920,182 @@
       },
       "threat_min": 66,
       "warlord": "void_herald"
+    }
+  },
+  "trials": {
+    "awakened": [
+      {
+        "awakened_item": "awakened_dragonbone_longbow",
+        "boss": "king_black_dragon",
+        "emoji": "🐉",
+        "gem": "ammolite",
+        "key": "awakened_king_black_dragon",
+        "name": "Awakened King Black Dragon"
+      },
+      {
+        "awakened_item": "awakened_amulet_of_fury",
+        "boss": "demon_lord",
+        "emoji": "😈",
+        "gem": "jade",
+        "key": "awakened_demon_lord",
+        "name": "Awakened Demon Lord"
+      },
+      {
+        "awakened_item": "awakened_trident_of_the_seas",
+        "boss": "kraken",
+        "emoji": "🦑",
+        "gem": "abyssal_pearl",
+        "key": "awakened_kraken",
+        "name": "Awakened Kraken"
+      },
+      {
+        "awakened_item": "awakened_gilded_platebody",
+        "boss": "the_vault_guardian",
+        "emoji": "🏆",
+        "gem": "opal",
+        "key": "awakened_the_vault_guardian",
+        "name": "Awakened Vault Guardian"
+      },
+      {
+        "awakened_item": "awakened_balrog_whip",
+        "boss": "balrog",
+        "emoji": "🔥",
+        "gem": "sunstone",
+        "key": "awakened_balrog",
+        "name": "Awakened Gothic Ember"
+      },
+      {
+        "awakened_item": "awakened_void_reaver",
+        "boss": "void_sovereign",
+        "emoji": "🌑",
+        "gem": "tanzanite",
+        "key": "awakened_void_sovereign",
+        "name": "Awakened Void Sovereign"
+      }
+    ],
+    "gems": {
+      "abyssal_pearl": {
+        "amount": 3,
+        "stat": "magic_damage"
+      },
+      "ammolite": {
+        "amount": 6,
+        "stat": "ranged_strength"
+      },
+      "jade": {
+        "amount": 6,
+        "stat": "attack"
+      },
+      "opal": {
+        "amount": 2,
+        "stat": "hp"
+      },
+      "sunstone": {
+        "amount": 6,
+        "stat": "strength"
+      },
+      "tanzanite": {
+        "amount": 15,
+        "stat": "defense"
+      }
+    },
+    "ladder": [
+      {
+        "clear_kills": 575,
+        "key": "hard_farm",
+        "name": "Farm",
+        "recommended_level": 85,
+        "rung": 1
+      },
+      {
+        "clear_kills": 197,
+        "key": "hard_imp_cavern",
+        "name": "Imp Cavern",
+        "recommended_level": 86,
+        "rung": 2
+      },
+      {
+        "clear_kills": 493,
+        "key": "hard_goblin_cave",
+        "name": "Goblin Cave",
+        "recommended_level": 88,
+        "rung": 3
+      },
+      {
+        "clear_kills": 481,
+        "key": "hard_spider_den",
+        "name": "Spider Den",
+        "recommended_level": 89,
+        "rung": 4
+      },
+      {
+        "clear_kills": 410,
+        "key": "hard_bandit_camp",
+        "name": "Bandit Camp",
+        "recommended_level": 90,
+        "rung": 5
+      },
+      {
+        "clear_kills": 341,
+        "key": "hard_undead_crypt",
+        "name": "Undead Crypt",
+        "recommended_level": 91,
+        "rung": 6
+      },
+      {
+        "clear_kills": 335,
+        "key": "hard_fortress_ruins",
+        "name": "Fortress Ruins",
+        "recommended_level": 93,
+        "rung": 7
+      },
+      {
+        "clear_kills": 450,
+        "key": "hard_orc_stronghold",
+        "name": "Orc Stronghold",
+        "recommended_level": 94,
+        "rung": 8
+      },
+      {
+        "clear_kills": 520,
+        "key": "hard_volcanic_depths",
+        "name": "Volcanic Depths",
+        "recommended_level": 95,
+        "rung": 9
+      },
+      {
+        "clear_kills": 503,
+        "key": "hard_dragon_lair",
+        "name": "Dragon's Lair",
+        "recommended_level": 96,
+        "rung": 10
+      },
+      {
+        "clear_kills": 453,
+        "key": "hard_infernal_stronghold",
+        "name": "Infernal Stronghold",
+        "recommended_level": 98,
+        "rung": 11
+      },
+      {
+        "clear_kills": 514,
+        "key": "hard_ancient_temple",
+        "name": "Ancient Temple",
+        "recommended_level": 99,
+        "rung": 12
+      }
+    ],
+    "mark_clears": 30,
+    "temper_max_tier": 3,
+    "temper_pct_per_tier": 10,
+    "temper_stones": [
+      "cinder_whetstone",
+      "forgefire_whetstone",
+      "starsteel_whetstone"
+    ],
+    "title": {
+      "de": "Prüfungen",
+      "en": "Trials"
     }
   }
 }

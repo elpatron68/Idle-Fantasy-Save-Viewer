@@ -7,7 +7,7 @@ from typing import Any
 # Known top-level fields (viewer baseline) – new fields are OK, reported as info.
 KNOWN_TOP_LEVEL_KEYS = frozenset({
     "skillLevels", "skillXp", "inventory", "equipped", "flags", "pets", "coins",
-    "questProgress", "farmingPatches", "sessions", "exported_at", "sig",
+    "questProgress", "farmingPatches", "sessions", "exported_at", "sig", "feature_state",
 })
 
 IMPORTANT_TOP_LEVEL_KEYS = frozenset({
@@ -89,6 +89,13 @@ IGNORED_FLAG_KEYS = frozenset({
 
 KNOWN_FLAG_KEYS = HANDLED_FLAG_KEYS | IGNORED_FLAG_KEYS
 
+# feature_state (app v2.4+): one JSON object per feature key, see FeatureState.kt upstream.
+# Every field listed here is parsed by parser.py; unknown keys/fields are import notes.
+KNOWN_FEATURE_FIELDS: dict[str, frozenset[str]] = {
+    "hard_mode": frozenset({"clears", "runs", "marks", "best_kills", "tempers", "sockets", "awakened"}),
+    "blueprints": frozenset({"blueprints", "runs"}),
+}
+
 Issue = dict[str, Any]
 
 
@@ -143,6 +150,27 @@ def analyze_save(raw: Any, nested_parse_failures: list[str] | None = None) -> li
                 params={"field": key},
             ))
 
+    features = raw.get("feature_state")
+    if isinstance(features, dict):
+        for key in sorted(map(str, features)):
+            known_fields = KNOWN_FEATURE_FIELDS.get(key)
+            if known_fields is None:
+                issues.append(issue(
+                    "info", "unknown_feature",
+                    f'Unknown game feature data: "{key}" (added by a game update? not shown yet).',
+                    field=f"feature_state.{key}",
+                    params={"field": key},
+                ))
+                continue
+            value = features.get(key)
+            for sub in sorted(set(map(str, value)) - known_fields) if isinstance(value, dict) else []:
+                issues.append(issue(
+                    "info", "unknown_feature",
+                    f'Unknown game feature data: "{key}.{sub}" (added by a game update? not shown yet).',
+                    field=f"feature_state.{key}.{sub}",
+                    params={"field": f"{key}.{sub}"},
+                ))
+
     for key in sorted(IMPORTANT_TOP_LEVEL_KEYS - present):
         issues.append(issue(
             "warning", "missing_field",
@@ -164,6 +192,8 @@ def analyze_save(raw: Any, nested_parse_failures: list[str] | None = None) -> li
     _check_dict_field(raw, "inventory", issues)
     _check_dict_field(raw, "equipped", issues)
     _check_dict_field(raw, "flags", issues)
+    if raw.get("feature_state") not in ("", None):
+        _check_dict_field(raw, "feature_state", issues)
     _check_list_field(raw, "questProgress", issues)
     _check_list_field(raw, "farmingPatches", issues)
     _check_list_field(raw, "sessions", issues)

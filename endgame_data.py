@@ -63,3 +63,7 @@ def siege_faction(faction_id: str) -> dict[str, Any]:
 
 def pet(pet_id: str) -> dict[str, Any]:
     return _table("pets").get(pet_id) or {}
+
+
+def trials() -> dict[str, Any]:
+    return _table("trials")

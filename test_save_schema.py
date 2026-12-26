@@ -18,6 +18,7 @@ from endgame_data import save_schema
 from parser import parse_save_file
 from validation import (
     HANDLED_FLAG_KEYS,
+    KNOWN_FEATURE_FIELDS,
     IGNORED_FLAG_KEYS,
     KNOWN_FLAG_KEYS,
     KNOWN_TOP_LEVEL_KEYS,
@@ -26,6 +27,7 @@ from validation import (
 ROOT = Path(__file__).parent
 PARSER_SOURCES = ("parser.py", "prestige_data.py")
 FIXTURE = ROOT / "fixtures" / "save_v2_3.json"
+FIXTURE_V24 = ROOT / "fixtures" / "save_v2_4.json"
 
 
 class SaveSchemaTests(unittest.TestCase):
@@ -46,6 +48,32 @@ class SaveSchemaTests(unittest.TestCase):
         missing = sorted(set(save_schema().get("top_level", [])) - KNOWN_TOP_LEVEL_KEYS)
         self.assertEqual(missing, [], "New PlayerExport fields upstream – extend KNOWN_TOP_LEVEL_KEYS")
 
+    def test_every_upstream_feature_state_field_is_known(self) -> None:
+        features = save_schema().get("features")
+        self.assertIsInstance(features, dict, "save_schema.json has no feature_state schema – re-run sync")
+        missing = []
+        for key, fields in sorted(features.items()):
+            known = KNOWN_FEATURE_FIELDS.get(key)
+            if known is None:
+                missing.append(key)
+                continue
+            missing.extend(f"{key}.{f}" for f in sorted(set(fields) - known))
+        self.assertEqual(
+            missing, [],
+            "New feature_state data upstream – parse it in parser.py and extend "
+            "KNOWN_FEATURE_FIELDS in validation.py",
+        )
+
+    def test_known_feature_fields_are_read_by_the_parser(self) -> None:
+        source = (ROOT / "parser.py").read_text(encoding="utf-8")
+        unread = sorted(
+            f"{key}.{field}"
+            for key, fields in KNOWN_FEATURE_FIELDS.items()
+            for field in fields
+            if f'"{field}"' not in source
+        )
+        self.assertEqual(unread, [])
+
     def test_handled_and_ignored_do_not_overlap(self) -> None:
         self.assertEqual(sorted(HANDLED_FLAG_KEYS & IGNORED_FLAG_KEYS), [])
 
@@ -58,12 +86,15 @@ class SaveSchemaTests(unittest.TestCase):
         _, issues = parse_save_file(path)
         self.assertFalse([i for i in issues if i["level"] == "error"])
         unknown = sorted(
-            i["field"] for i in issues if i["code"] in {"unknown_flag", "unknown_top_level"}
+            i["field"] for i in issues if i["code"] in {"unknown_flag", "unknown_top_level", "unknown_feature"}
         )
         self.assertEqual(unknown, [], f"{path.name} has fields the viewer does not know")
 
     def test_current_format_fixture_has_no_unknown_fields(self) -> None:
         self._assert_no_unknown_fields(FIXTURE)
+
+    def test_v2_4_fixture_has_no_unknown_fields(self) -> None:
+        self._assert_no_unknown_fields(FIXTURE_V24)
 
     def test_real_export_has_no_unknown_fields(self) -> None:
         env_path = os.environ.get("IF_SAVE_PATH", "").strip()
