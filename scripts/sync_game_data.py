@@ -40,11 +40,16 @@ ENCHANT_EFFECTS = ("accuracy", "power", "defense", "vitality", "conservation", "
 FEATURE_STATE = f"{KOTLIN_PREFIX}/data/model/FeatureState.kt"
 HARD_MODE = f"{KOTLIN_PREFIX}/data/model/HardMode.kt"
 TEMPERING = f"{KOTLIN_PREFIX}/data/model/Tempering.kt"
-# feature_state key -> (source file, @Serializable class holding that feature's state)
 BLUEPRINT = f"{KOTLIN_PREFIX}/data/model/Blueprint.kt"
+# feature_state key -> (source file, @Serializable class holding that feature's state)
 FEATURE_CLASSES = {
     "hard_mode": (HARD_MODE, "HardModeState"),
     "blueprints": (BLUEPRINT, "BlueprintState"),
+}
+# feature_state key -> nested @Serializable classes stored inside it (same source file), so
+# new fields deeper in a feature also reach save_schema.json and test_save_schema.py.
+FEATURE_NESTED_CLASSES = {
+    "blueprints": ("Blueprint", "BlueprintRun", "BlueprintStep"),
 }
 ENCHANT_QUALITIES = ("faint", "steady", "strong", "perfect")
 ENCHANT_TIERS = ("minor", "lesser", "greater", "grand", "mythic", "legendary")
@@ -204,6 +209,16 @@ def feature_schema(feature_keys_src: str) -> dict[str, list[str]]:
             result[key] = _field_names(_class_body(_fetch_text(path), class_name, path))
         else:
             result[key] = []
+    return result
+
+
+def feature_class_schema() -> dict[str, dict[str, list[str]]]:
+    """Fields of the nested classes inside each feature (see FEATURE_NESTED_CLASSES)."""
+    result: dict[str, dict[str, list[str]]] = {}
+    for key, class_names in FEATURE_NESTED_CLASSES.items():
+        path = FEATURE_CLASSES[key][0]
+        source = _fetch_text(path)
+        result[key] = {name: _field_names(_class_body(source, name, path)) for name in class_names}
     return result
 
 
@@ -387,6 +402,7 @@ def main() -> None:
 
     schema = save_schema_from_models(_fetch_text(PLAYER_MODELS))
     schema["features"] = feature_schema(_fetch_text(FEATURE_STATE))
+    schema["feature_classes"] = feature_class_schema()
     _write_json(SCHEMA_PATH, schema)
     print(f"  save_schema.json ({len(schema['flags'])} flag keys)")
 

@@ -17,7 +17,10 @@ from pathlib import Path
 from endgame_data import save_schema
 from parser import parse_save_file
 from validation import (
+    HANDLED_FEATURE_CLASS_FIELDS,
     HANDLED_FLAG_KEYS,
+    IGNORED_FEATURE_CLASS_FIELDS,
+    known_feature_class_fields,
     KNOWN_FEATURE_FIELDS,
     IGNORED_FLAG_KEYS,
     KNOWN_FLAG_KEYS,
@@ -73,6 +76,40 @@ class SaveSchemaTests(unittest.TestCase):
             if f'"{field}"' not in source
         )
         self.assertEqual(unread, [])
+
+    def test_every_upstream_nested_feature_field_is_known(self) -> None:
+        classes = save_schema().get("feature_classes")
+        self.assertIsInstance(classes, dict, "save_schema.json has no feature_classes – re-run sync")
+        missing = sorted(
+            f"{feature}.{class_name}.{field}"
+            for feature, by_class in classes.items()
+            for class_name, fields in by_class.items()
+            for field in fields
+            if field not in known_feature_class_fields(feature, class_name)
+        )
+        self.assertEqual(
+            missing, [],
+            "New fields inside feature_state classes upstream – parse them in parser.py and add to "
+            "HANDLED_FEATURE_CLASS_FIELDS, or add to IGNORED_FEATURE_CLASS_FIELDS in validation.py",
+        )
+
+    def test_handled_nested_feature_fields_are_read_by_the_parser(self) -> None:
+        source = (ROOT / "parser.py").read_text(encoding="utf-8")
+        unread = sorted(
+            f"{feature}.{class_name}.{field}"
+            for feature, by_class in HANDLED_FEATURE_CLASS_FIELDS.items()
+            for class_name, fields in by_class.items()
+            for field in fields
+            if f'"{field}"' not in source
+        )
+        self.assertEqual(unread, [])
+        overlap = sorted(
+            f"{feature}.{class_name}.{field}"
+            for feature, by_class in IGNORED_FEATURE_CLASS_FIELDS.items()
+            for class_name, fields in by_class.items()
+            for field in fields & HANDLED_FEATURE_CLASS_FIELDS.get(feature, {}).get(class_name, frozenset())
+        )
+        self.assertEqual(overlap, [])
 
     def test_handled_and_ignored_do_not_overlap(self) -> None:
         self.assertEqual(sorted(HANDLED_FLAG_KEYS & IGNORED_FLAG_KEYS), [])

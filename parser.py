@@ -1443,11 +1443,14 @@ def _normalize_blueprints(raw: dict[str, Any], issues: list[Issue]) -> dict[str,
                 continue
             skill = str(entry.get("skill") or "")
             activity = str(entry.get("activity_key") or "")
+            catalyst = entry.get("catalyst")
             result.append({
                 "skill": skill,
                 "skill_name": format_key(skill),
                 "activity_key": activity,
                 "activity_name": format_item_name(activity),
+                "catalyst": str(catalyst) if catalyst else None,
+                "catalyst_name": format_item_name(str(catalyst)) if catalyst else None,
             })
         return result
 
@@ -1473,6 +1476,22 @@ def _normalize_blueprints(raw: dict[str, Any], issues: list[Issue]) -> dict[str,
         steps = steps_of(run.get("steps"), f"{field}.steps")
         produced = [_safe_int(v, f"{field}.produced", issues) for v in _ensure_list(run.get("produced"), f"{field}.produced", issues)]
         step_index = _safe_int(run.get("step_index"), f"{field}.step_index", issues)
+        plan = [_safe_int(v, f"{field}.plan", issues) for v in _ensure_list(run.get("plan"), f"{field}.plan", issues)]
+        extra_plan = _ensure_list(run.get("extra_plan"), f"{field}.extra_plan", issues)
+        extra_produced = _ensure_list(run.get("extra_produced"), f"{field}.extra_produced", issues)
+        byproducts = []
+        for idx, targets in enumerate(extra_plan):
+            if not isinstance(targets, dict):
+                continue
+            made_map = extra_produced[idx] if idx < len(extra_produced) and isinstance(extra_produced[idx], dict) else {}
+            for item, target in sorted(targets.items(), key=lambda kv: str(kv[0])):
+                byproducts.append({
+                    "step": idx,
+                    "key": str(item),
+                    "name": format_item_name(str(item)),
+                    "made": _safe_int(made_map.get(item), f"{field}.extra_produced[{idx}].{item}", issues),
+                    "target": _safe_int(target, f"{field}.extra_plan[{idx}].{item}", issues),
+                })
         owner = str(run.get("owner") or "")
         pause_detail = run.get("pause_detail")
         runs.append({
@@ -1488,6 +1507,9 @@ def _normalize_blueprints(raw: dict[str, Any], issues: list[Issue]) -> dict[str,
             "step_index": step_index,
             "step_count": len(steps),
             "current_step": steps[step_index] if 0 <= step_index < len(steps) else None,
+            "step_made": produced[step_index] if 0 <= step_index < len(produced) else 0,
+            "step_plan": plan[step_index] if 0 <= step_index < len(plan) else 0,
+            "byproducts": byproducts,
             "use_stock": bool(run.get("use_stock")),
             "is_elder": bool(run.get("is_elder")),
         })

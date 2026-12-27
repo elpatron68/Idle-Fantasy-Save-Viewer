@@ -764,6 +764,7 @@
       "stock": "Material fehlt",
       "location": "falscher Ort",
       "unavailable": "nicht verfügbar"
-    }
+    },
+    "byproducts": "Nebenprodukte"
   }
 }

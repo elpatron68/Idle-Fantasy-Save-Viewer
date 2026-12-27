@@ -1,4 +1,45 @@
 {
+  "feature_classes": {
+    "blueprints": {
+      "Blueprint": [
+        "from_stock",
+        "id",
+        "name",
+        "steps"
+      ],
+      "BlueprintRun": [
+        "blueprint_id",
+        "clock_at",
+        "current_session_id",
+        "extra_plan",
+        "extra_produced",
+        "from_stock",
+        "held_session_ids",
+        "id",
+        "is_elder",
+        "name",
+        "owner",
+        "pause_detail",
+        "pause_reason",
+        "plan",
+        "produced",
+        "stash",
+        "stash_consumed",
+        "status",
+        "step_bag_taken",
+        "step_index",
+        "step_stash_taken",
+        "steps",
+        "target",
+        "use_stock"
+      ],
+      "BlueprintStep": [
+        "activity_key",
+        "catalyst",
+        "skill"
+      ]
+    }
+  },
   "features": {
     "blueprints": [
       "blueprints",
