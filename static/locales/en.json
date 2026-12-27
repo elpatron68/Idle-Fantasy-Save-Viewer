@@ -752,6 +752,7 @@
       "stock": "out of materials",
       "location": "wrong location",
       "unavailable": "unavailable"
-    }
+    },
+    "byproducts": "Byproducts"
   }
 }

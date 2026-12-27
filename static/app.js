@@ -2685,13 +2685,16 @@ function renderBlueprintsCard(bp) {
   if (!bp?.has_data) return "";
   const runs = (bp.runs || []).map((r) => {
     const who = r.owner_worker ? t("blueprints.worker", { n: r.owner_worker }) : t("blueprints.player");
-    const step = r.current_step ? ` · ${t("blueprints.step", { n: r.step_index + 1, total: r.step_count, skill: r.current_step.skill_name })}` : "";
+    const stepProgress = r.step_plan ? ` (${fmt(r.step_made)}/${fmt(r.step_plan)})` : "";
+    const step = r.current_step ? ` · ${t("blueprints.step", { n: r.step_index + 1, total: r.step_count, skill: r.current_step.skill_name })}${stepProgress}` : "";
     const pause = r.status === "paused" && r.pause_reason
       ? ` · ${t(`blueprints.pause.${r.pause_reason}`)}${r.pause_detail ? ` (${r.pause_detail})` : ""}` : "";
-    return `<li><span>${esc(r.name)} <small class="muted">${esc(who)}${esc(step)}${esc(pause)}</small></span><span>${fmt(r.made)} / ${fmt(r.target)} · ${esc(t(`blueprints.status.${r.status}`))}</span></li>`;
+    const extras = (r.byproducts || []).map((g) => `${esc(g.name)} ${fmt(g.made)}/${fmt(g.target)}`).join(", ");
+    const extrasHtml = extras ? `<br><small class="muted">${esc(t("blueprints.byproducts"))}: ${extras}</small>` : "";
+    return `<li><span>${esc(r.name)} <small class="muted">${esc(who)}${esc(step)}${esc(pause)}</small>${extrasHtml}</span><span>${fmt(r.made)} / ${fmt(r.target)} · ${esc(t(`blueprints.status.${r.status}`))}</span></li>`;
   }).join("");
   const saved = (bp.blueprints || []).map((b) =>
-    `<li><span>${esc(b.name)}</span><span>${b.steps.map((s) => esc(s.activity_name)).join(" → ")}</span></li>`
+    `<li><span>${esc(b.name)}</span><span>${b.steps.map((s) => esc(s.activity_name) + (s.catalyst_name ? ` <small class="muted">+ ${esc(s.catalyst_name)}</small>` : "")).join(" → ")}</span></li>`
   ).join("");
   return `
     <div class="card">

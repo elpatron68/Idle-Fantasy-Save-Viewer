@@ -96,6 +96,35 @@ KNOWN_FEATURE_FIELDS: dict[str, frozenset[str]] = {
     "blueprints": frozenset({"blueprints", "runs"}),
 }
 
+# Nested classes inside a feature (save_schema.json "feature_classes"). HANDLED fields are read
+# by parser.py; IGNORED ones are the app's internal bookkeeping for running work.
+HANDLED_FEATURE_CLASS_FIELDS: dict[str, dict[str, frozenset[str]]] = {
+    "blueprints": {
+        "Blueprint": frozenset({"id", "name", "steps", "from_stock"}),
+        "BlueprintRun": frozenset({
+            "name", "owner", "status", "pause_reason", "pause_detail", "target", "plan",
+            "produced", "extra_plan", "extra_produced", "step_index", "steps", "use_stock",
+            "is_elder",
+        }),
+        "BlueprintStep": frozenset({"skill", "activity_key", "catalyst"}),
+    },
+}
+IGNORED_FEATURE_CLASS_FIELDS: dict[str, dict[str, frozenset[str]]] = {
+    "blueprints": {
+        "BlueprintRun": frozenset({
+            "id", "blueprint_id", "from_stock", "stash", "stash_consumed", "step_stash_taken",
+            "step_bag_taken", "current_session_id", "held_session_ids", "clock_at",
+        }),
+    },
+}
+
+
+def known_feature_class_fields(feature: str, class_name: str) -> frozenset[str]:
+    return (
+        HANDLED_FEATURE_CLASS_FIELDS.get(feature, {}).get(class_name, frozenset())
+        | IGNORED_FEATURE_CLASS_FIELDS.get(feature, {}).get(class_name, frozenset())
+    )
+
 Issue = dict[str, Any]
 
 
@@ -170,6 +199,8 @@ def analyze_save(raw: Any, nested_parse_failures: list[str] | None = None) -> li
                     field=f"feature_state.{key}.{sub}",
                     params={"field": f"{key}.{sub}"},
                 ))
+            if key == "blueprints" and isinstance(value, dict):
+                _check_blueprint_fields(value, issues)
 
     for key in sorted(IMPORTANT_TOP_LEVEL_KEYS - present):
         issues.append(issue(
@@ -240,6 +271,33 @@ def analyze_save(raw: Any, nested_parse_failures: list[str] | None = None) -> li
             ))
 
     return issues
+
+
+def _check_blueprint_fields(state: dict, issues: list[Issue]) -> None:
+    """Report fields inside saved blueprints, runs and steps the viewer does not know."""
+    unknown: set[str] = set()
+
+    def check(obj: Any, class_name: str) -> None:
+        if isinstance(obj, dict):
+            known = known_feature_class_fields("blueprints", class_name)
+            unknown.update(f"{class_name}.{k}" for k in map(str, obj) if k not in known)
+
+    for bp in state.get("blueprints") or []:
+        check(bp, "Blueprint")
+        for step in (bp.get("steps") or []) if isinstance(bp, dict) else []:
+            check(step, "BlueprintStep")
+    runs = state.get("runs")
+    for run in runs.values() if isinstance(runs, dict) else []:
+        check(run, "BlueprintRun")
+        for step in (run.get("steps") or []) if isinstance(run, dict) else []:
+            check(step, "BlueprintStep")
+    for name in sorted(unknown):
+        issues.append(issue(
+            "info", "unknown_feature",
+            f'Unknown game feature data: "blueprints.{name}" (added by a game update? not shown yet).',
+            field=f"feature_state.blueprints.{name}",
+            params={"field": f"blueprints.{name}"},
+        ))
 
 
 def _check_dict_field(raw: dict, field: str, issues: list[Issue]) -> None:

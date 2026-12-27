@@ -4,6 +4,15 @@ All notable changes to the Idle Fantasy Save Viewer are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2026-12-27]
+
+Idle Fantasy v2.4.3 blueprint fields.
+
+### Added
+
+- **Blueprints:** catalyst per step (ash for Runecrafting/Herblore), current step progress, and byproduct targets per run (`extra_plan` / `extra_produced`, e.g. gems from Mining).
+- Save-format guard now also covers the classes nested inside a feature (`Blueprint`, `BlueprintRun`, `BlueprintStep`) via `feature_classes` in `save_schema.json`; previously only a feature's top-level fields were checked, so these v2.4.3 fields slipped through.
+
 ## [2026-12-26]
 
 Save Viewer update for Idle Fantasy v2.4.x exports.

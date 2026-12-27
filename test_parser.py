@@ -496,9 +496,28 @@ class ParserTests(unittest.TestCase):
 
         bp = data["blueprints"]
         self.assertEqual(bp["blueprints"][0]["name"], "Oak bows")
-        run = bp["runs"][0]
+        run = next(r for r in bp["runs"] if r["id"] == "r1")
         self.assertEqual((run["status"], run["owner_worker"], run["made"], run["target"]), ("paused", 1, 40, 100))
         self.assertEqual(run["current_step"]["skill"], "fletching")
+
+    def test_v2_4_3_blueprint_catalyst_and_byproducts(self) -> None:
+        data, issues = parse_save_file(Path(__file__).parent / "fixtures" / "save_v2_4.json")
+        self.assertFalse([i for i in issues if i["code"] == "unknown_feature"])
+        bp = data["blueprints"]
+        cosmic = next(b for b in bp["blueprints"] if b["id"] == "bp2")
+        self.assertEqual(cosmic["steps"][1]["catalyst"], "magic_ashes")
+        self.assertIsNone(cosmic["steps"][0]["catalyst"])
+        run = next(r for r in bp["runs"] if r["id"] == "r2")
+        self.assertEqual((run["step_made"], run["step_plan"]), (320, 500))
+        gems = {(g["key"], g["made"], g["target"]) for g in run["byproducts"]}
+        self.assertEqual(gems, {("sapphire", 3, 5), ("ruby", 0, 2)})
+
+    def test_unknown_blueprint_field_reported_as_info(self) -> None:
+        state = {"blueprints": [{"id": "b", "name": "x", "steps": [{"skill": "mining", "activity_key": "a", "glow": 1}]}],
+                 "runs": {}}
+        issues = analyze_save(_save(feature_state={"blueprints": state}))
+        fields = [i["field"] for i in issues if i["code"] == "unknown_feature"]
+        self.assertEqual(fields, ["feature_state.blueprints.BlueprintStep.glow"])
 
     def test_unknown_feature_state_reported_as_info(self) -> None:
         issues = analyze_save(_save(feature_state={"hard_mode": {"clears": {}, "new_thing": 1}, "future": {}}))
