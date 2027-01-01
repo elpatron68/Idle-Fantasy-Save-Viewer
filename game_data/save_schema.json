@@ -53,7 +53,9 @@
       "runs",
       "sockets",
       "tempers"
-    ]
+    ],
+    "hats": [],
+    "repeat_stopped": []
   },
   "flags": [
     "active_blessing_expires_at",
