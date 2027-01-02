@@ -766,5 +766,23 @@
       "unavailable": "nicht verfügbar"
     },
     "byproducts": "Nebenprodukte"
+  },
+  "hats": {
+    "title": "Hüte",
+    "count": "{owned}/{total} Kronen",
+    "worn": "Getragen",
+    "none": "keiner",
+    "tower": "Turmkrone",
+    "earned": "verdient",
+    "notEarned": "noch nicht (Etage 1000)",
+    "crowns": "Gefundene Kronen",
+    "noCrowns": "Noch keine Krone gefunden",
+    "awakened": "Erwacht"
+  },
+  "repeatStopped": {
+    "title": "Abgebrochene Wiederholungen",
+    "note": "Durch Tod oder Niederlage gestoppt, die nächste Einsammel-Übersicht meldet sie.",
+    "dungeonRuns": "Dungeon-Läufe",
+    "bossFights": "Bosskämpfe"
   }
 }

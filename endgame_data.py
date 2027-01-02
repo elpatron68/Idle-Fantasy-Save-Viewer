@@ -67,3 +67,17 @@ def pet(pet_id: str) -> dict[str, Any]:
 
 def trials() -> dict[str, Any]:
     return _table("trials")
+
+
+def hats() -> dict[str, Any]:
+    return _table("hats")
+
+
+def boss_name(boss_key: str) -> str | None:
+    meta = _table("bosses").get(boss_key) or {}
+    if meta.get("name"):
+        return meta["name"]
+    for entry in trials().get("awakened") or []:
+        if isinstance(entry, dict) and entry.get("key") == boss_key:
+            return entry.get("name")
+    return None

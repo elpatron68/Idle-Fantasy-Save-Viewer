@@ -754,5 +754,23 @@
       "unavailable": "unavailable"
     },
     "byproducts": "Byproducts"
+  },
+  "hats": {
+    "title": "Hats",
+    "count": "{owned}/{total} crowns",
+    "worn": "Worn",
+    "none": "none",
+    "tower": "Tower Crown",
+    "earned": "earned",
+    "notEarned": "not yet (floor 1000)",
+    "crowns": "Crowns found",
+    "noCrowns": "No crowns found yet",
+    "awakened": "Awakened"
+  },
+  "repeatStopped": {
+    "title": "Cancelled repeat runs",
+    "note": "Stopped by a death or loss; the next collect summary reports them.",
+    "dungeonRuns": "Dungeon runs",
+    "bossFights": "Boss fights"
   }
 }

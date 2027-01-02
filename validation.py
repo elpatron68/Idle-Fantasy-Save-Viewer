@@ -20,6 +20,7 @@ IMPORTANT_TOP_LEVEL_KEYS = frozenset({
 # A flag outside both sets is reported as "unknown_flag" (info) on import, and
 # test_save_schema.py fails when upstream adds a key that is in neither set.
 HANDLED_FLAG_KEYS = frozenset({
+    "show_crown",
     "active_blessing_expires_at", "active_blessing_key", "active_boss_repeat_index",
     "active_boss_repeat_snapshot", "active_boss_repeat_total", "active_dungeon_repeat_index",
     "active_dungeon_repeat_snapshot", "active_dungeon_repeat_total", "active_potion_key",
@@ -79,7 +80,7 @@ IGNORED_FLAG_KEYS = frozenset({
     "guild_cape_backfill_done", "guild_daily_migration_done", "hidden_announced",
     "hide_completed_quests", "island_name_asked", "pet_arena_queue", "pet_auto_feed",
     "pet_treat_order", "pet_treats_excluded", "prestige_points_migrated", "profile_layout",
-    "seasonal_banner_reshown_event_id", "show_character_viewer", "show_crown",
+    "seasonal_banner_reshown_event_id", "show_character_viewer",
     "show_journal_button", "show_monument_touch_indicator", "show_prestige_notifications",
     "show_quest_dots", "show_recent_activity_log", "show_seasonal_events",
     "show_session_end_time", "show_stats_bar", "siege_last_replay", "skill_color_mode",
@@ -94,6 +95,8 @@ KNOWN_FLAG_KEYS = HANDLED_FLAG_KEYS | IGNORED_FLAG_KEYS
 KNOWN_FEATURE_FIELDS: dict[str, frozenset[str]] = {
     "hard_mode": frozenset({"clears", "runs", "marks", "best_kills", "tempers", "sockets", "awakened"}),
     "blueprints": frozenset({"blueprints", "runs"}),
+    "hats": frozenset({"owned", "equipped", "chosen"}),
+    "repeat_stopped": frozenset({"dungeon_runs", "boss_fights"}),
 }
 
 # Nested classes inside a feature (save_schema.json "feature_classes"). HANDLED fields are read

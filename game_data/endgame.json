@@ -1545,6 +1545,134 @@
       "en": "Mythic"
     }
   },
+  "hats": {
+    "crown_name": {
+      "de": "{value}-Krone",
+      "en": "{value} Crown"
+    },
+    "crowns": [
+      {
+        "awakened": false,
+        "boss": "king_black_dragon",
+        "id": "crown_king_black_dragon"
+      },
+      {
+        "awakened": false,
+        "boss": "demon_lord",
+        "id": "crown_demon_lord"
+      },
+      {
+        "awakened": false,
+        "boss": "kraken",
+        "id": "crown_kraken"
+      },
+      {
+        "awakened": false,
+        "boss": "balrog",
+        "id": "crown_balrog"
+      },
+      {
+        "awakened": false,
+        "boss": "void_sovereign",
+        "id": "crown_void_sovereign"
+      },
+      {
+        "awakened": false,
+        "boss": "sol_invictus",
+        "id": "crown_sol_invictus"
+      },
+      {
+        "awakened": false,
+        "boss": "the_hollow_king",
+        "id": "crown_the_hollow_king"
+      },
+      {
+        "awakened": false,
+        "boss": "the_vault_guardian",
+        "id": "crown_the_vault_guardian"
+      },
+      {
+        "awakened": false,
+        "boss": "obsidian_colossus",
+        "id": "crown_obsidian_colossus"
+      },
+      {
+        "awakened": false,
+        "boss": "brood_empress",
+        "id": "crown_brood_empress"
+      },
+      {
+        "awakened": false,
+        "boss": "the_world_ender",
+        "id": "crown_the_world_ender"
+      },
+      {
+        "awakened": false,
+        "boss": "sea_serpent",
+        "id": "crown_sea_serpent"
+      },
+      {
+        "awakened": false,
+        "boss": "the_rime_wyrm",
+        "id": "crown_the_rime_wyrm"
+      },
+      {
+        "awakened": false,
+        "boss": "the_thorn_queen",
+        "id": "crown_the_thorn_queen"
+      },
+      {
+        "awakened": false,
+        "boss": "kurzul",
+        "id": "crown_kurzul"
+      },
+      {
+        "awakened": true,
+        "boss": "awakened_king_black_dragon",
+        "id": "crown_awakened_king_black_dragon"
+      },
+      {
+        "awakened": true,
+        "boss": "awakened_demon_lord",
+        "id": "crown_awakened_demon_lord"
+      },
+      {
+        "awakened": true,
+        "boss": "awakened_kraken",
+        "id": "crown_awakened_kraken"
+      },
+      {
+        "awakened": true,
+        "boss": "awakened_the_vault_guardian",
+        "id": "crown_awakened_the_vault_guardian"
+      },
+      {
+        "awakened": true,
+        "boss": "awakened_balrog",
+        "id": "crown_awakened_balrog"
+      },
+      {
+        "awakened": true,
+        "boss": "awakened_void_sovereign",
+        "id": "crown_awakened_void_sovereign"
+      }
+    ],
+    "santa": {
+      "id": "santa_hat",
+      "name": {
+        "de": "Weihnachtsmannmütze",
+        "en": "Santa Hat"
+      }
+    },
+    "tower": {
+      "id": "tower_crown",
+      "name": {
+        "de": "Turmkrone",
+        "en": "Tower Crown"
+      }
+    },
+    "tower_summit_floor": 1000
+  },
   "mercenaries": {
     "bran_the_sellsword": {
       "combat_style": "melee",

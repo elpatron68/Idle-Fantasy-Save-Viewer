@@ -704,6 +704,7 @@ function renderOverview(d) {
         <ul class="list-compact">${townHtml || `<li><span>${esc(t("empty.none"))}</span></li>`}</ul>
       </div>
       ${renderBlueprintsCard(d.blueprints)}
+      ${renderHatsCard(d.hats)}
       ${(d.mercenaries || []).length ? `<div class="card">
         <h3>${esc(t("overview.mercenaries"))}</h3>
         <ul class="list-compact">${mercenariesHtml}</ul>
@@ -2705,6 +2706,35 @@ function renderBlueprintsCard(bp) {
     </div>`;
 }
 
+function renderHatsCard(hats) {
+  if (!hats?.has_data) return "";
+  const owned = (hats.crowns || []).filter((c) => c.owned)
+    .map((c) => `<li><span>👑 ${esc(loc(c.names, humanizeKey(c.id)))}</span><span>${c.awakened ? esc(t("hats.awakened")) : ""}</span></li>`).join("");
+  return `
+    <div class="card">
+      <h3>${esc(t("hats.title"))} <span class="muted">${esc(t("hats.count", { owned: hats.owned_count, total: hats.crown_count }))}</span></h3>
+      <ul class="list-compact">
+        <li><span>${esc(t("hats.worn"))}</span><span>${hats.worn ? esc(loc(hats.worn_names, humanizeKey(hats.worn))) : esc(t("hats.none"))}</span></li>
+        <li><span>${esc(loc(hats.tower_names, t("hats.tower")))}</span><span>${esc(hats.tower_crown ? t("hats.earned") : t("hats.notEarned"))}</span></li>
+      </ul>
+      <h4>${esc(t("hats.crowns"))}</h4>
+      <ul class="list-compact">${owned || `<li>${esc(t("hats.noCrowns"))}</li>`}</ul>
+    </div>`;
+}
+
+function renderRepeatStoppedCard(stopped) {
+  if (!stopped?.has_data) return "";
+  return `
+    <div class="card">
+      <h3>${esc(t("repeatStopped.title"))}</h3>
+      <p class="muted">${esc(t("repeatStopped.note"))}</p>
+      <ul class="list-compact">
+        <li><span>${esc(t("repeatStopped.dungeonRuns"))}</span><span>${fmt(stopped.dungeon_runs)}</span></li>
+        <li><span>${esc(t("repeatStopped.bossFights"))}</span><span>${fmt(stopped.boss_fights)}</span></li>
+      </ul>
+    </div>`;
+}
+
 function renderEquipment(d) {
   const loadouts = (d.loadouts || []).map((loadout) => `
     <div class="card">
@@ -3260,6 +3290,7 @@ function renderCombat(d) {
   document.getElementById("tab-combat").innerHTML = `
     <div class="grid-2">
       ${renderTrialsCard(d.trials)}
+      ${renderRepeatStoppedCard(d.repeat_stopped)}
       ${renderRaidsCard(d.raids)}
       ${renderSiegeCard(d.siege)}
       ${renderCombatLoadoutHtml(d.combat?.loadout)}

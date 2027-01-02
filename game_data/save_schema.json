@@ -54,8 +54,15 @@
       "sockets",
       "tempers"
     ],
-    "hats": [],
-    "repeat_stopped": []
+    "hats": [
+      "chosen",
+      "equipped",
+      "owned"
+    ],
+    "repeat_stopped": [
+      "boss_fights",
+      "dungeon_runs"
+    ]
   },
   "flags": [
     "active_blessing_expires_at",

@@ -31,6 +31,7 @@ ROOT = Path(__file__).parent
 PARSER_SOURCES = ("parser.py", "prestige_data.py")
 FIXTURE = ROOT / "fixtures" / "save_v2_3.json"
 FIXTURE_V24 = ROOT / "fixtures" / "save_v2_4.json"
+FIXTURE_V25 = ROOT / "fixtures" / "save_v2_5.json"
 
 
 class SaveSchemaTests(unittest.TestCase):
@@ -132,6 +133,9 @@ class SaveSchemaTests(unittest.TestCase):
 
     def test_v2_4_fixture_has_no_unknown_fields(self) -> None:
         self._assert_no_unknown_fields(FIXTURE_V24)
+
+    def test_v2_5_fixture_has_no_unknown_fields(self) -> None:
+        self._assert_no_unknown_fields(FIXTURE_V25)
 
     def test_real_export_has_no_unknown_fields(self) -> None:
         env_path = os.environ.get("IF_SAVE_PATH", "").strip()
