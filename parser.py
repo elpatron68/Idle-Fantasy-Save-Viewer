@@ -1522,6 +1522,70 @@ def _normalize_blueprints(raw: dict[str, Any], issues: list[Issue]) -> dict[str,
     }
 
 
+def _normalize_hats(raw: dict[str, Any], flags: dict[str, Any], issues: list[Issue]) -> dict[str, Any]:
+    """Cosmetic hats (feature_state.hats, app v2.5+): crowns found and the hat worn."""
+    state = _feature(raw, "hats", issues)
+    meta = endgame_data.hats()
+    crown_name = meta.get("crown_name") or {"en": "{value} Crown"}
+    owned = set(_as_str_list(state.get("owned"), "feature_state.hats.owned", issues))
+    equipped = state.get("equipped")
+    chosen = bool(state.get("chosen"))
+    best_floor = _safe_int(flags.get("tower_best_floor"), "flags.tower_best_floor", issues)
+    tower_earned = best_floor >= int(meta.get("tower_summit_floor") or 1000)
+    santa = meta.get("santa") or {}
+    tower = meta.get("tower") or {}
+
+    def names_for(hat_id: str) -> dict[str, str]:
+        if hat_id == santa.get("id", "santa_hat"):
+            return santa.get("name") or {"en": "Santa Hat"}
+        if hat_id == tower.get("id", "tower_crown"):
+            return tower.get("name") or {"en": "Tower Crown"}
+        crown = next((c for c in meta.get("crowns") or [] if c.get("id") == hat_id), None)
+        if crown:
+            boss = endgame_data.boss_name(crown["boss"]) or format_key(crown["boss"])
+            return {loc: text.replace("{value}", boss) for loc, text in crown_name.items()}
+        return {"en": format_key(hat_id)}
+
+    crowns = [
+        {
+            "id": c["id"],
+            "names": names_for(c["id"]),
+            "awakened": bool(c.get("awakened")),
+            "owned": c["id"] in owned,
+        }
+        for c in meta.get("crowns") or [] if isinstance(c, dict) and c.get("id")
+    ]
+    known = {c["id"] for c in crowns}
+    crowns += [
+        {"id": h, "names": names_for(h), "awakened": False, "owned": True}
+        for h in sorted(owned - known)
+    ]
+    # Same rule as Hats.worn(): before the first choice the old "show crown" switch decides.
+    if not chosen:
+        worn = tower.get("id", "tower_crown") if tower_earned and flags.get("show_crown", True) else None
+    else:
+        worn = str(equipped) if equipped else None
+    return {
+        "owned_count": sum(1 for c in crowns if c["owned"]),
+        "crown_count": len(crowns),
+        "crowns": crowns,
+        "tower_crown": tower_earned,
+        "tower_names": names_for(tower.get("id", "tower_crown")),
+        "chosen": chosen,
+        "worn": worn,
+        "worn_names": names_for(worn) if worn else None,
+        "has_data": bool(owned or chosen or tower_earned),
+    }
+
+
+def _normalize_repeat_stopped(raw: dict[str, Any], issues: list[Issue]) -> dict[str, Any]:
+    """Repeat runs a death or loss cancelled, not yet reported by the collect summary."""
+    state = _feature(raw, "repeat_stopped", issues)
+    dungeon = _safe_int(state.get("dungeon_runs"), "feature_state.repeat_stopped.dungeon_runs", issues)
+    boss = _safe_int(state.get("boss_fights"), "feature_state.repeat_stopped.boss_fights", issues)
+    return {"dungeon_runs": dungeon, "boss_fights": boss, "has_data": dungeon > 0 or boss > 0}
+
+
 KNOWN_EXPORT_KEYS = frozenset({
     "skillLevels", "skillXp", "inventory", "equipped", "flags",
     "pets", "coins", "questProgress", "farmingPatches", "sessions",
@@ -1793,6 +1857,8 @@ def normalize_save(
     story = _normalize_story(flags, issues)
     trials = _normalize_trials(raw, enemy_kills, equipped_values, issues)
     blueprints = _normalize_blueprints(raw, issues)
+    hats = _normalize_hats(raw, flags, issues)
+    repeat_stopped = _normalize_repeat_stopped(raw, issues)
     seen_item_count = len(_as_str_list(flags.get("seen_item_keys"), "flags.seen_item_keys", issues))
     bulk_sell_receipts = _normalize_bulk_sell_receipts(flags.get("bulk_sell_receipts"), issues)
     recent_sessions = _ensure_list(flags.get("recent_sessions"), "flags.recent_sessions", issues)
@@ -2058,6 +2124,8 @@ def normalize_save(
         "story": story,
         "trials": trials,
         "blueprints": blueprints,
+        "hats": hats,
+        "repeat_stopped": repeat_stopped,
         "bulk_sell_receipts": bulk_sell_receipts,
         "game_backup": game_backup,
         "preferences": ui_preferences,

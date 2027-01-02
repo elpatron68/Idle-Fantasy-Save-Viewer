@@ -2,7 +2,7 @@
 
 const I18n = (() => {
   const STORAGE_KEY = "locale";
-  const LOCALE_VERSION = "10";
+  const LOCALE_VERSION = "11";
   const SUPPORTED = ["en", "de"];
   let locale = "en";
   let preference = "auto";

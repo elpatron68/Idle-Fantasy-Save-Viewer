@@ -512,6 +512,29 @@ class ParserTests(unittest.TestCase):
         gems = {(g["key"], g["made"], g["target"]) for g in run["byproducts"]}
         self.assertEqual(gems, {("sapphire", 3, 5), ("ruby", 0, 2)})
 
+    def test_v2_5_hats_and_repeat_stopped(self) -> None:
+        data, issues = parse_save_file(Path(__file__).parent / "fixtures" / "save_v2_5.json")
+        self.assertFalse([i for i in issues if i["level"] in {"error", "warning"}])
+        hats = data["hats"]
+        self.assertEqual((hats["owned_count"], hats["crown_count"]), (2, 21))
+        self.assertEqual(hats["worn"], "crown_kraken")
+        self.assertEqual(hats["worn_names"]["en"], "Kraken Crown")
+        self.assertEqual(hats["worn_names"]["de"], "Kraken-Krone")
+        awakened = next(c for c in hats["crowns"] if c["id"] == "crown_awakened_demon_lord")
+        self.assertTrue(awakened["owned"])
+        self.assertEqual(awakened["names"]["en"], "Awakened Demon Lord Crown")
+        self.assertFalse(hats["tower_crown"])
+        stopped = data["repeat_stopped"]
+        self.assertEqual((stopped["dungeon_runs"], stopped["boss_fights"]), (2, 0))
+
+    def test_hats_before_first_choice_use_show_crown(self) -> None:
+        flags = {**_save()["flags"], "tower_best_floor": 1000, "show_crown": True}
+        data = normalize_save(_save(flags=flags))
+        self.assertTrue(data["hats"]["tower_crown"])
+        self.assertEqual(data["hats"]["worn"], "tower_crown")
+        data = normalize_save(_save(flags={**flags, "show_crown": False}))
+        self.assertIsNone(data["hats"]["worn"])
+
     def test_unknown_blueprint_field_reported_as_info(self) -> None:
         state = {"blueprints": [{"id": "b", "name": "x", "steps": [{"skill": "mining", "activity_key": "a", "glow": 1}]}],
                  "runs": {}}

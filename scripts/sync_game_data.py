@@ -42,9 +42,14 @@ HARD_MODE = f"{KOTLIN_PREFIX}/data/model/HardMode.kt"
 TEMPERING = f"{KOTLIN_PREFIX}/data/model/Tempering.kt"
 BLUEPRINT = f"{KOTLIN_PREFIX}/data/model/Blueprint.kt"
 # feature_state key -> (source file, @Serializable class holding that feature's state)
+HATS = f"{KOTLIN_PREFIX}/data/model/Hats.kt"
+REPEAT_STOPPED = f"{KOTLIN_PREFIX}/data/model/RepeatStopped.kt"
+TOWER_SCALING = f"{KOTLIN_PREFIX}/simulator/TowerScaling.kt"
 FEATURE_CLASSES = {
     "hard_mode": (HARD_MODE, "HardModeState"),
     "blueprints": (BLUEPRINT, "BlueprintState"),
+    "hats": (HATS, "HatsState"),
+    "repeat_stopped": (REPEAT_STOPPED, "RepeatStopped"),
 }
 # feature_state key -> nested @Serializable classes stored inside it (same source file), so
 # new fields deeper in a feature also reach save_schema.json and test_save_schema.py.
@@ -263,7 +268,9 @@ def build_endgame(strings: dict[str, dict[str, str]]) -> dict[str, object]:
         _fetch_text(ACHIEVEMENT_RULES), _fetch_text(HIDDEN_CATALOG), _fetch_text(HIDDEN_CONSTANTS), strings,
     )
     trials = build_trials(strings)
+    hats = build_hats(strings, trials)
     return {
+        "hats": hats,
         "achievements": achievements,
         "trials": trials,
         "enchant_effects": {k: _localized(strings, f"enchant_effect_{k}") for k in ENCHANT_EFFECTS},
@@ -353,6 +360,28 @@ def build_trials(strings: dict[str, dict[str, str]]) -> dict[str, object]:
         "temper_pct_per_tier": const_int(temper_src, "PCT_PER_TIER", 10),
         "temper_stones": re.findall(r'"(\w+)"', stones.group(1)) if stones else [],
         "title": _localized(strings, "trials_title"),
+    }
+
+
+def build_hats(strings: dict[str, dict[str, str]], trials: dict[str, object]) -> dict[str, object]:
+    """Cosmetic hats (v2.5): every hat id in picker order and the boss each crown drops from."""
+    src = _fetch_text(HATS)
+    bosses_match = re.search(r"CROWN_BOSSES = listOf\((.*?)\)", src, re.S)
+    if not bosses_match:
+        raise SystemExit("Hats.CROWN_BOSSES not found")
+    crown_bosses = re.findall(r'"(\w+)"', bosses_match.group(1))
+    summit = re.search(r"const val SUMMIT_FLOOR\s*=\s*([\d_]+)", _fetch_text(TOWER_SCALING))
+    crowns = [{"id": f"crown_{boss}", "boss": boss, "awakened": False} for boss in crown_bosses]
+    crowns += [
+        {"id": f"crown_awakened_{a['boss']}", "boss": a["key"], "awakened": True}
+        for a in trials.get("awakened", []) if isinstance(a, dict)
+    ]
+    return {
+        "santa": {"id": "santa_hat", "name": _localized(strings, "hat_santa_hat")},
+        "tower": {"id": "tower_crown", "name": _localized(strings, "hat_tower_crown")},
+        "crowns": crowns,
+        "crown_name": _localized(strings, "hat_crown_name"),
+        "tower_summit_floor": int(summit.group(1).replace("_", "")) if summit else 1000,
     }
 
 

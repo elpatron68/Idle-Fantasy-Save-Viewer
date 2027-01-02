@@ -4,6 +4,16 @@ All notable changes to the Idle Fantasy Save Viewer are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2027-01-02]
+
+Idle Fantasy v2.5.x save fields.
+
+### Added
+
+- **Hats (`feature_state.hats`):** worn hat, boss and Awakened crowns found (x/21, EN/DE names), Tower Crown status; worn-hat rule matches the app (before the first choice the old "show crown" switch decides). Overview.
+- **Cancelled repeat runs (`feature_state.repeat_stopped`):** dungeon runs and boss fights a death or loss stopped, until the next collect summary. Combat tab.
+- Sync: hat list (crown bosses from `Hats.kt`, Tower summit floor) in `endgame.json`; `hats` and `repeat_stopped` feature classes in `save_schema.json`.
+
 ## [2026-12-27]
 
 Idle Fantasy v2.4.3 blueprint fields.
